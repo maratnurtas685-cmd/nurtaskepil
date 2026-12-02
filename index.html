@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+rich_html = """<!DOCTYPE html>
 <html lang="kk">
 <head>
   <meta charset="UTF-8" />
@@ -6,60 +6,114 @@
   <title>Кепіл және кепілдік: айырмашылығы неде | Залог и гарантия: в чём разница | Pledge vs Guarantee</title>
   <style>
     :root {
-      --bg: #f4f7fb;
-      --card: #ffffff;
+      --bg: #0b1120;
+      --bg-soft: #111827;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
       --ink: #0f172a;
       --muted: #475569;
-      --accent: #1e3a8a;
-      --accent-hover: #1d4ed8;
-      --accent-soft: #eff6ff;
-      --gold: #d97706;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-glow: rgba(37, 99, 235, 0.25);
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --emerald: #059669;
+      --emerald-soft: #d1fae5;
       --border: #e2e8f0;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
     }
 
     * { box-sizing: border-box; }
 
+    html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg);
+      background: #f1f5f9;
       color: var(--ink);
       line-height: 1.65;
     }
 
-    header {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
-      color: #fff;
-      padding: 36px 20px 44px;
+    /* HERO */
+    .hero {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(59, 130, 246, 0.35), transparent 45%),
+        radial-gradient(circle at 15% 80%, rgba(245, 158, 11, 0.22), transparent 45%),
+        linear-gradient(135deg, #090d16 0%, #0f172a 55%, #172554 100%);
+      color: #ffffff;
+      padding: 28px 20px 56px;
+      position: relative;
+      overflow: hidden;
     }
 
-    .wrap {
-      max-width: 1040px;
+    .container {
+      max-width: 1120px;
       margin: 0 auto;
     }
 
-    .topbar {
+    .navbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
-      margin-bottom: 28px;
+      margin-bottom: 36px;
     }
 
-    .badge {
-      font-size: 0.84rem;
-      background: rgba(255, 255, 255, 0.14);
-      padding: 6px 14px;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.01em;
+    }
+
+    .brand-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 6px 12px;
       border-radius: 999px;
-      letter-spacing: 0.02em;
+      font-size: 0.8rem;
+      color: #e2e8f0;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .quick-jump {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .quick-jump a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.85rem;
       font-weight: 500;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: 0.2s ease;
+    }
+
+    .quick-jump a:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.1);
     }
 
     .lang-switch {
       display: inline-flex;
-      background: rgba(255, 255, 255, 0.14);
-      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 11px;
       padding: 4px;
       gap: 4px;
     }
@@ -67,11 +121,11 @@
     .lang-btn {
       border: none;
       background: transparent;
-      color: #fff;
-      padding: 6px 14px;
-      border-radius: 7px;
-      font-weight: 600;
-      font-size: 0.88rem;
+      color: #e2e8f0;
+      padding: 6px 13px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.82rem;
       cursor: pointer;
       transition: 0.2s ease;
     }
@@ -82,87 +136,234 @@
 
     .lang-btn.active {
       background: #ffffff;
-      color: var(--accent);
+      color: #0f172a;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 28px;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 32px;
       align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(59, 130, 246, 0.2);
+      border: 1px solid rgba(147, 197, 253, 0.35);
+      color: #bfdbfe;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
     }
 
     h1 {
-      margin: 0 0 12px;
-      font-size: clamp(1.65rem, 3.2vw, 2.45rem);
-      line-height: 1.22;
+      margin: 0 0 14px;
+      font-size: clamp(1.85rem, 3.8vw, 2.85rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
     }
 
-    .subtitle {
-      margin: 0;
+    .hero-sub {
+      margin: 0 0 24px;
       color: #cbd5e1;
-      font-size: 1.02rem;
+      font-size: 1.04rem;
+      max-width: 640px;
     }
 
-    .hero-visual {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 18px;
-      padding: 18px;
+    .hero-cta-row {
       display: flex;
-      justify-content: center;
-      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
-    .hero-visual svg {
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 11px 18px;
+      border-radius: 11px;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 8px 20px var(--primary-glow);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(12px);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      text-align: center;
+    }
+
+    .hero-card svg {
       width: 100%;
-      max-width: 240px;
+      max-width: 260px;
       height: auto;
       display: block;
+      margin: 0 auto 12px;
     }
 
-    main {
-      padding: 34px 20px 60px;
-    }
-
-    .grid-2 {
+    .hero-stats {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 22px;
-      margin-bottom: 28px;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      text-align: left;
     }
 
-    .card {
-      background: var(--card);
+    .mini-stat {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .mini-stat strong {
+      display: block;
+      font-size: 0.95rem;
+      color: #93c5fd;
+    }
+
+    .mini-stat span {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+    }
+
+    /* MAIN */
+    main {
+      padding: 36px 20px 64px;
+    }
+
+    .section {
+      margin-bottom: 34px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .section-head h2 {
+      margin: 0 0 4px;
+      font-size: 1.45rem;
+      letter-spacing: -0.01em;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .cards-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 22px;
+    }
+
+    .pillar-card {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: var(--radius-lg);
       padding: 26px;
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      position: relative;
+      overflow: hidden;
     }
 
-    .card h2 {
+    .pillar-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+    }
+
+    .pillar-card.pledge::before {
+      background: linear-gradient(90deg, #2563eb, #60a5fa);
+    }
+
+    .pillar-card.guarantee::before {
+      background: linear-gradient(90deg, #d97706, #fbbf24);
+    }
+
+    .pillar-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .pledge .pillar-badge {
+      background: #eff6ff;
+      color: var(--primary);
+    }
+
+    .guarantee .pillar-badge {
+      background: var(--amber-soft);
+      color: #b45309;
+    }
+
+    .pillar-card h3 {
       margin: 0 0 10px;
-      font-size: 1.3rem;
-      color: var(--accent);
+      font-size: 1.35rem;
     }
 
-    .card p {
+    .pillar-card p {
       margin: 0 0 14px;
       color: var(--muted);
     }
 
-    .card ul {
-      margin: 0 0 18px;
+    .pillar-card ul {
+      margin: 0 0 20px;
       padding-left: 18px;
-      color: var(--ink);
     }
 
-    .card li { margin-bottom: 7px; }
+    .pillar-card li {
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
 
-    .law-links {
+    .chip-row {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
@@ -171,45 +372,55 @@
     }
 
     .law-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
       text-decoration: none;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid #bfdbfe;
-      padding: 7px 12px;
-      border-radius: 8px;
-      font-size: 0.85rem;
+      font-size: 0.83rem;
       font-weight: 600;
-      transition: 0.2s ease;
+      padding: 7px 12px;
+      border-radius: 9px;
+      background: #f8fafc;
+      color: var(--ink);
+      border: 1px solid #cbd5e1;
+      transition: 0.18s ease;
     }
 
     .law-chip:hover {
-      background: var(--accent);
+      background: var(--primary);
       color: #ffffff;
-      border-color: var(--accent);
+      border-color: var(--primary);
     }
 
-    .section-card {
-      background: var(--card);
+    /* FILTER & TABLE */
+    .panel {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: var(--radius-lg);
       padding: 26px;
-      margin-bottom: 28px;
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
     }
 
-    .section-card h2 {
-      margin: 0 0 8px;
-      font-size: 1.3rem;
-      color: var(--ink);
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
     }
 
-    .section-desc {
-      margin: 0 0 18px;
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
       color: var(--muted);
-      font-size: 0.95rem;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+
+    .filter-btn.active {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
     }
 
     .table-wrap {
@@ -219,390 +430,710 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 640px;
+      min-width: 680px;
     }
 
     th, td {
+      padding: 14px 16px;
       text-align: left;
-      padding: 13px 14px;
       border-bottom: 1px solid var(--border);
       vertical-align: top;
     }
 
     th {
-      background: var(--accent-soft);
-      color: var(--accent);
+      background: #f8fafc;
+      color: #0f172a;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
     }
 
-    td { font-size: 0.95rem; }
+    td {
+      font-size: 0.94rem;
+    }
 
+    /* ARTICLES GRID */
     .articles-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
     }
 
-    .article-link {
-      display: block;
+    .article-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       text-decoration: none;
       color: inherit;
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 15px 16px;
-      background: #f8fafc;
+      border-radius: var(--radius-md);
+      padding: 18px;
       transition: 0.2s ease;
     }
 
-    .article-link:hover {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      transform: translateY(-2px);
+    .article-card:hover {
+      border-color: var(--primary);
+      box-shadow: 0 12px 24px rgba(37, 99, 235, 0.1);
+      transform: translateY(-3px);
     }
 
-    .article-num {
-      display: inline-block;
+    .article-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .article-code {
       font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--primary);
+      background: #eff6ff;
+      padding: 4px 10px;
+      border-radius: 7px;
+    }
+
+    .article-anchor {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .article-name {
       font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 4px;
-    }
-
-    .article-title {
-      font-weight: 600;
-      font-size: 0.96rem;
+      font-size: 1rem;
+      margin-bottom: 8px;
       color: var(--ink);
-      margin-bottom: 6px;
     }
 
-    .article-cta {
-      font-size: 0.82rem;
-      color: var(--accent-hover);
-      font-weight: 600;
+    .article-summary {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .article-go {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* INTERACTIVE CASE CHECKER */
+    .case-box {
+      background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-top: 16px;
+    }
+
+    .case-title {
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #0f172a;
+    }
+
+    .case-text {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 14px;
+    }
+
+    .case-btns {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .case-result {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: none;
+    }
+
+    .case-result.show {
+      display: block;
+    }
+
+    .case-result.ok {
+      background: var(--emerald-soft);
+      color: #065f46;
+      border: 1px solid #6ee7b7;
+    }
+
+    .case-result.warn {
+      background: var(--amber-soft);
+      color: #92400e;
+      border: 1px solid #fcd34d;
     }
 
     footer {
       text-align: center;
+      padding: 16px 20px 44px;
       color: var(--muted);
       font-size: 0.88rem;
-      padding: 0 20px 36px;
     }
 
-    @media (max-width: 760px) {
+    @media (max-width: 840px) {
       .hero-grid {
         grid-template-columns: 1fr;
       }
-      .hero-visual {
-        max-width: 280px;
-        margin: 0 auto;
+      .quick-jump {
+        display: none;
       }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="wrap">
-      <div class="topbar">
-        <span class="badge" id="law-badge">ҚР Азаматтық кодексі · Құқықтық анықтамалық</span>
-        <div class="lang-switch" role="group" aria-label="Language switcher">
-          <button class="lang-btn active" id="btn-kk" onclick="setLang('kk')">ҚАЗ</button>
-          <button class="lang-btn" id="btn-ru" onclick="setLang('ru')">РУС</button>
-          <button class="lang-btn" id="btn-en" onclick="setLang('en')">ENG</button>
+  <header class="hero">
+    <div class="container">
+      <nav class="navbar">
+        <div class="brand">
+          <span>Nurtas.html</span>
+          <span class="brand-pill" id="nav-badge">ҚР АК · Азаматтық құқық</span>
         </div>
-      </div>
+
+        <div class="nav-right">
+          <div class="quick-jump">
+            <a href="#core" id="jump-core">Негізгі ұғымдар</a>
+            <a href="#compare" id="jump-compare">Салыстыру</a>
+            <a href="#laws" id="jump-laws">Заң баптары</a>
+            <a href="#practice" id="jump-practice">Практика</a>
+          </div>
+
+          <div class="lang-switch" role="group" aria-label="Language switcher">
+            <button class="lang-btn active" id="btn-kk" onclick="setLang('kk')">ҚАЗ</button>
+            <button class="lang-btn" id="btn-ru" onclick="setLang('ru')">РУС</button>
+            <button class="lang-btn" id="btn-en" onclick="setLang('en')">ENG</button>
+          </div>
+        </div>
+      </nav>
 
       <div class="hero-grid">
         <div>
+          <div class="hero-tag" id="hero-tag">⚖️ ҚР Азаматтық кодексі · Тікелей құқықтық навигатор</div>
           <h1 id="hero-title">Кепіл және кепілдік: айырмашылығы неде</h1>
-          <p class="subtitle" id="hero-subtitle">
-            Қазақстан Республикасы Азаматтық кодексінің нақты баптарына негізделген салыстырмалы құқықтық талдау.
+          <p class="hero-sub" id="hero-sub">
+            Міндеттемелердің орындалуын қамтамасыз ету тәсілдерінің құқықтық табиғаты, айырмашылықтары және «Әділет» жүйесіндегі дәл баптарға тікелей сілтемелер.
           </p>
+          <div class="hero-cta-row">
+            <a class="btn btn-primary" href="#laws" id="cta-laws">Баптарға өту (#z-сілтеме)</a>
+            <a class="btn btn-ghost" href="#compare" id="cta-compare">Салыстырмалы кесте</a>
+          </div>
         </div>
 
-        <!-- Кірістірілген SVG графика: ешқашан бұзылмайды және офлайн да ашылады -->
-        <div class="hero-visual" aria-hidden="true">
-          <svg viewBox="0 0 260 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="14" y="18" width="232" height="144" rx="16" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.22)"/>
-            <!-- Таразы діңгегі -->
-            <line x1="130" y1="36" x2="130" y2="142" stroke="#93C5FD" stroke-width="4" stroke-linecap="round"/>
-            <line x1="94" y1="142" x2="166" y2="142" stroke="#93C5FD" stroke-width="4" stroke-linecap="round"/>
-            <line x1="66" y1="58" x2="194" y2="58" stroke="#FBBF24" stroke-width="4" stroke-linecap="round"/>
-            <circle cx="130" cy="58" r="6" fill="#FBBF24"/>
-            <!-- Сол жақ: Кепіл (Мүлік / Үй-қалқан) -->
-            <line x1="66" y1="58" x2="48" y2="94" stroke="#CBD5E1" stroke-width="2"/>
-            <line x1="66" y1="58" x2="84" y2="94" stroke="#CBD5E1" stroke-width="2"/>
-            <path d="M40 94H92C90 106 79 114 66 114C53 114 42 106 40 94Z" fill="#3B82F6"/>
-            <rect x="55" y="75" width="22" height="16" rx="3" fill="#EFF6FF"/>
-            <!-- Оң жақ: Кепілдік (Келісімшарт / Тұлға) -->
-            <line x1="194" y1="58" x2="176" y2="94" stroke="#CBD5E1" stroke-width="2"/>
-            <line x1="194" y1="58" x2="212" y2="94" stroke="#CBD5E1" stroke-width="2"/>
-            <path d="M168 94H220C218 106 207 114 194 114C181 114 170 106 168 94Z" fill="#F59E0B"/>
-            <circle cx="194" cy="80" r="8" fill="#FEF3C7"/>
+        <div class="hero-card">
+          <!-- Кірістірілген SVG: офлайн да, кез келген браузерде де ақаусыз көрінеді -->
+          <svg viewBox="0 0 280 175" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="10" y="10" width="260" height="155" rx="16" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.16)"/>
+            <line x1="140" y1="28" x2="140" y2="146" stroke="#93C5FD" stroke-width="4" stroke-linecap="round"/>
+            <line x1="100" y1="146" x2="180" y2="146" stroke="#93C5FD" stroke-width="4" stroke-linecap="round"/>
+            <line x1="68" y1="54" x2="212" y2="54" stroke="#FBBF24" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="140" cy="54" r="6" fill="#FBBF24"/>
+            <!-- Сол жақ: Кепіл (Мүлік) -->
+            <line x1="68" y1="54" x2="48" y2="92" stroke="#CBD5E1" stroke-width="2"/>
+            <line x1="68" y1="54" x2="88" y2="92" stroke="#CBD5E1" stroke-width="2"/>
+            <path d="M40 92H96C94 106 82 115 68 115C54 115 42 106 40 92Z" fill="#3B82F6"/>
+            <path d="M68 70L80 79V90H56V79L68 70Z" fill="#EFF6FF"/>
+            <!-- Оң жақ: Кепілдік (Кепілгер) -->
+            <line x1="212" y1="54" x2="192" y2="92" stroke="#CBD5E1" stroke-width="2"/>
+            <line x1="212" y1="54" x2="232" y2="92" stroke="#CBD5E1" stroke-width="2"/>
+            <path d="M184 92H240C238 106 226 115 212 115C198 115 186 106 184 92Z" fill="#F59E0B"/>
+            <circle cx="212" cy="77" r="7" fill="#FEF3C7"/>
+            <path d="M201 90C202 85 206 83 212 83C218 83 222 85 223 90" fill="#FEF3C7"/>
           </svg>
+          <div class="hero-stats">
+            <div class="mini-stat">
+              <strong id="stat-pledge-code">299–328 баптар</strong>
+              <span id="stat-pledge-lbl">Кепіл · Мүліктік тірек</span>
+            </div>
+            <div class="mini-stat">
+              <strong id="stat-guar-code">329–336 баптар</strong>
+              <span id="stat-guar-lbl">Кепілдік · Тұлғалық жауап</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </header>
 
-  <main class="wrap">
-    <div class="grid-2">
-      <article class="card">
+  <main class="container">
+    <!-- 1. НЕГІЗГІ ЕКІ ҰҒЫМ -->
+    <section class="section" id="core">
+      <div class="section-head">
         <div>
-          <h2 id="pledge-title">Кепіл (Залог)</h2>
-          <p id="pledge-desc">
-            Борышкер міндеттемені орындамаған жағдайда несие берушінің кепілге қойылған мүлік құнынан қанағаттану алуға басым құқығы бар қамтамасыз ету тәсілі (ҚР АК 299-бап).
-          </p>
-          <ul id="pledge-points"></ul>
+          <h2 id="core-title">Негізгі құқықтық институттар</h2>
+          <p id="core-sub">Әрқайсысының мәні, қолдану тәртібі және тікелей заң баптары</p>
         </div>
-        <div class="law-links" id="pledge-links"></div>
-      </article>
+      </div>
 
-      <article class="card">
-        <div>
-          <h2 id="guarantee-title">Кепілдік (Гарантия)</h2>
-          <p id="guarantee-desc">
-            Кепілгердің басқа тұлғаның (борышкердің) міндеттемені орындауы үшін несие беруші алдында толық немесе ішінара жауап беруге міндеттенуі (ҚР АК 329-бап).
-          </p>
-          <ul id="guarantee-points"></ul>
-        </div>
-        <div class="law-links" id="guarantee-links"></div>
-      </article>
-    </div>
+      <div class="cards-2">
+        <article class="pillar-card pledge">
+          <div>
+            <span class="pillar-badge" id="pledge-badge">Мүліктік қамтамасыз ету</span>
+            <h3 id="pledge-title">Кепіл (Залог / Pledge)</h3>
+            <p id="pledge-desc"></p>
+            <ul id="pledge-list"></ul>
+          </div>
+          <div class="chip-row" id="pledge-chips"></div>
+        </article>
 
-    <section class="section-card">
-      <h2 id="table-title">Салыстырмалы кесте</h2>
-      <p class="section-desc" id="table-desc">Негізгі құқықтық айырмашылықтар</p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th id="th-crit">Белгісі</th>
-              <th id="th-pledge">Кепіл</th>
-              <th id="th-guar">Кепілдік</th>
-            </tr>
-          </thead>
-          <tbody id="comp-body"></tbody>
-        </table>
+        <article class="pillar-card guarantee">
+          <div>
+            <span class="pillar-badge" id="guar-badge">Міндеттемелік қамтамасыз ету</span>
+            <h3 id="guar-title">Кепілдік (Гарантия / Guarantee)</h3>
+            <p id="guar-desc"></p>
+            <ul id="guar-list"></ul>
+          </div>
+          <div class="chip-row" id="guar-chips"></div>
+        </article>
       </div>
     </section>
 
-    <section class="section-card">
-      <h2 id="laws-title">ҚР Азаматтық кодексінің тікелей баптары (Әділет АҚЖ)</h2>
-      <p class="section-desc" id="laws-desc">
-        Төмендегі батырмалар ҚР Әділет министрлігінің ресми «Әділет» ақпараттық-құқықтық жүйесіндегі дәл сол бапқа (#z-якорь арқылы) тікелей апарады:
-      </p>
+    <!-- 2. САЛЫСТЫРМАЛЫ КЕСТЕ -->
+    <section class="section" id="compare">
+      <div class="panel">
+        <div class="section-head">
+          <div>
+            <h2 id="comp-title">Салыстырмалы талдау кестесі</h2>
+            <p id="comp-sub">Өлшем бойынша сүзгілеп, айырмашылықтарды тез салыстырыңыз</p>
+          </div>
+        </div>
+
+        <div class="filter-bar" id="filter-bar"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th id="th-attr">Белгісі</th>
+                <th id="th-p">Кепіл</th>
+                <th id="th-g">Кепілдік</th>
+              </tr>
+            </thead>
+            <tbody id="comp-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ЗАҢ БАПТАРЫНА ТІКЕЛЕЙ СІЛТЕМЕЛЕР -->
+    <section class="section" id="laws">
+      <div class="section-head">
+        <div>
+          <h2 id="laws-title">ҚР Азаматтық кодексінің тікелей баптары</h2>
+          <p id="laws-sub">Әр карточка «Әділет» жүйесіндегі нақты баптың орнына (#z-якорь) апарады</p>
+        </div>
+      </div>
+
       <div class="articles-grid" id="articles-grid"></div>
+    </section>
+
+    <!-- 4. ҚЫСҚА ПРАКТИКАЛЫҚ ТЕКСЕРІС -->
+    <section class="section" id="practice">
+      <div class="panel">
+        <div class="section-head">
+          <div>
+            <h2 id="prac-title">Құқықтық казусты тексеру</h2>
+            <p id="prac-sub">Жағдайды оқып, қай қамтамасыз ету тәсілі қолданылатынын анықтаңыз</p>
+          </div>
+        </div>
+
+        <div class="case-box">
+          <div class="case-title" id="case-heading">Казус №1</div>
+          <div class="case-text" id="case-desc"></div>
+          <div class="case-btns">
+            <button class="btn btn-primary" onclick="checkCase('pledge')" id="ans-pledge">Кепіл (Залог)</button>
+            <button class="btn btn-ghost" style="color:#0f172a;border-color:#cbd5e1;background:#fff;" onclick="checkCase('guarantee')" id="ans-guar">Кепілдік (Гарантия)</button>
+          </div>
+          <div class="case-result" id="case-result"></div>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer id="footer-text">ҚР Азаматтық кодексі (Жалпы бөлім) негізінде дайындалды · Nurtas.html</footer>
+  <footer id="footer">Қазақстан Республикасының Азаматтық кодексі (Жалпы бөлім) · Nurtas.html</footer>
 
   <script>
-    // Әділет жүйесіндегі нақты баптарға тікелей якорь-сілтемелер (ҚР АК Жалпы бөлім):
-    // Қазақша мәтін: https://adilet.zan.kz/kaz/docs/K940001000_#z...
-    // Орысша / Ағылшынша ресми мәтін: https://adilet.zan.kz/rus/docs/K940001000_#z... / https://adilet.zan.kz/eng/docs/K940001000_#z...
-    const lawArticles = [
+    const articles = [
       {
         code: '299',
-        kk: { num: 'ҚР АК 299-бап', title: 'Кепіл ұғымы', url: 'https://adilet.zan.kz/kaz/docs/K940001000_#z833' },
-        ru: { num: 'Ст. 299 ГК РК', title: 'Понятие залога', url: 'https://adilet.zan.kz/rus/docs/K940001000_#z833' },
-        en: { num: 'Art. 299 Civil Code RK', title: 'Concept of Pledge', url: 'https://adilet.zan.kz/eng/docs/K940001000_#z833' }
+        anchor: '#z833',
+        kk: { num: '299-бап', name: 'Кепіл ұғымы', sum: 'Кепілге қойылған мүлік есебінен несие берушінің басым құқығы.', url: 'https://adilet.zan.kz/kaz/docs/K940001000_#z833' },
+        ru: { num: 'Ст. 299', name: 'Понятие залога', sum: 'Преимущественное право кредитора получить удовлетворение из стоимости заложенного имущества.', url: 'https://adilet.zan.kz/rus/docs/K940001000_#z833' },
+        en: { num: 'Art. 299', name: 'Concept of Pledge', sum: 'Priority right of the creditor to satisfaction from the value of pledged property.', url: 'https://adilet.zan.kz/eng/docs/K940001000_#z833' }
       },
       {
         code: '301',
-        kk: { num: 'ҚР АК 301-бап', title: 'Кепіл нысанасы', url: 'https://adilet.zan.kz/kaz/docs/K940001000_#z839' },
-        ru: { num: 'Ст. 301 ГК РК', title: 'Предмет залога', url: 'https://adilet.zan.kz/rus/docs/K940001000_#z839' },
-        en: { num: 'Art. 301 Civil Code RK', title: 'Subject of Pledge', url: 'https://adilet.zan.kz/eng/docs/K940001000_#z839' }
+        anchor: '#z839',
+        kk: { num: '301-бап', name: 'Кепіл нысанасы', sum: 'Мүлік, мүліктік құқықтар және айналымнан алынбаған өзге де мүлік.', url: 'https://adilet.zan.kz/kaz/docs/K940001000_#z839' },
+        ru: { num: 'Ст. 301', name: 'Предмет залога', sum: 'Имущество, имущественные права и иное имущество, не изъятое из оборота.', url: 'https://adilet.zan.kz/rus/docs/K940001000_#z839' },
+        en: { num: 'Art. 301', name: 'Subject of Pledge', sum: 'Property, property rights, and other assets not withdrawn from commerce.', url: 'https://adilet.zan.kz/eng/docs/K940001000_#z839' }
       },
       {
         code: '307',
-        kk: { num: 'ҚР АК 307-бап', title: 'Кепіл туралы шарттың нысаны мен тіркелуі', url: 'https://adilet.zan.kz/kaz/docs/K940001000_#z857' },
-        ru: { num: 'Ст. 307 ГК РК', title: 'Форма и регистрация договора о залоге', url: 'https://adilet.zan.kz/rus/docs/K940001000_#z857' },
-        en: { num: 'Art. 307 Civil Code RK', title: 'Form and Registration of Pledge Agreement', url: 'https://adilet.zan.kz/eng/docs/K940001000_#z857' }
+        anchor: '#z857',
+        kk: { num: '307-бап', name: 'Кепіл шартының нысаны мен тіркелуі', sum: 'Жазбаша нысан және заңда көзделген жағдайда мемлекеттік тіркеу.', url: 'https://adilet.zan.kz/kaz/docs/K940001000_#z857' },
+        ru: { num: 'Ст. 307', name: 'Форма и регистрация договора о залоге', sum: 'Письменная форма и государственная регистрация в установленных законом случаях.', url: 'https://adilet.zan.kz/rus/docs/K940001000_#z857' },
+        en: { num: 'Art. 307', name: 'Form and Registration of Pledge', sum: 'Written form and state registration where required by statute.', url: 'https://adilet.zan.kz/eng/docs/K940001000_#z857' }
       },
       {
         code: '329',
-        kk: { num: 'ҚР АК 329-бап', title: 'Кепілдік (ұғымы және ортақ жауапкершілік)', url: 'https://adilet.zan.kz/kaz/docs/K940001000_#z923' },
-        ru: { num: 'Ст. 329 ГК РК', title: 'Гарантия (понятие и солидарная ответственность)', url: 'https://adilet.zan.kz/rus/docs/K940001000_#z923' },
-        en: { num: 'Art. 329 Civil Code RK', title: 'Guarantee (Concept and Joint Liability)', url: 'https://adilet.zan.kz/eng/docs/K940001000_#z923' }
+        anchor: '#z923',
+        kk: { num: '329-бап', name: 'Кепілдік', sum: 'Кепілгердің борышкермен бірге ортақ (солидарлы) жауапкершілігі.', url: 'https://adilet.zan.kz/kaz/docs/K940001000_#z923' },
+        ru: { num: 'Ст. 329', name: 'Гарантия', sum: 'Солидарная ответственность гаранта перед кредитором за исполнение обязательства.', url: 'https://adilet.zan.kz/rus/docs/K940001000_#z923' },
+        en: { num: 'Art. 329', name: 'Guarantee', sum: 'Guarantor undertakes joint and several liability with the debtor.', url: 'https://adilet.zan.kz/eng/docs/K940001000_#z923' }
       },
       {
         code: '330',
-        kk: { num: 'ҚР АК 330-бап', title: 'Кепілгерлік (субсидиарлық жауапкершілік)', url: 'https://adilet.zan.kz/kaz/docs/K940001000_#z926' },
-        ru: { num: 'Ст. 330 ГК РК', title: 'Поручительство (субсидиарная ответственность)', url: 'https://adilet.zan.kz/rus/docs/K940001000_#z926' },
-        en: { num: 'Art. 330 Civil Code RK', title: 'Suretyship (Subsidiary Liability)', url: 'https://adilet.zan.kz/eng/docs/K940001000_#z926' }
+        anchor: '#z926',
+        kk: { num: '330-бап', name: 'Кепілгерлік', sum: 'Кепілгердің субсидиарлық жауапкершілігінің құқықтық ерекшелігі.', url: 'https://adilet.zan.kz/kaz/docs/K940001000_#z926' },
+        ru: { num: 'Ст. 330', name: 'Поручительство', sum: 'Особенности субсидиарной ответственности поручителя перед кредитором.', url: 'https://adilet.zan.kz/rus/docs/K940001000_#z926' },
+        en: { num: 'Art. 330', name: 'Suretyship', sum: 'Rules governing subsidiary liability of a surety.', url: 'https://adilet.zan.kz/eng/docs/K940001000_#z926' }
       },
       {
         code: '332',
-        kk: { num: 'ҚР АК 332-бап', title: 'Кепілгердің жауапкершілігі', url: 'https://adilet.zan.kz/kaz/docs/K940001000_#z932' },
-        ru: { num: 'Ст. 332 ГК РК', title: 'Ответственность гаранта и поручителя', url: 'https://adilet.zan.kz/rus/docs/K940001000_#z932' },
-        en: { num: 'Art. 332 Civil Code RK', title: 'Liability of Guarantor and Surety', url: 'https://adilet.zan.kz/eng/docs/K940001000_#z932' }
+        anchor: '#z932',
+        kk: { num: '332-бап', name: 'Кепілгердің жауапкершілігі', sum: 'Негізгі борыш, сыйақы, өсімпұл және шығындар бойынша жауапкершілік көлемі.', url: 'https://adilet.zan.kz/kaz/docs/K940001000_#z932' },
+        ru: { num: 'Ст. 332', name: 'Ответственность гаранта и поручителя', sum: 'Объём ответственности по основному долгу, процентам, неустойке и издержкам.', url: 'https://adilet.zan.kz/rus/docs/K940001000_#z932' },
+        en: { num: 'Art. 332', name: 'Liability of Guarantor and Surety', sum: 'Scope of liability covering principal, interest, penalties, and costs.', url: 'https://adilet.zan.kz/eng/docs/K940001000_#z932' }
       }
     ];
 
-    const content = {
+    const i18n = {
       kk: {
         lang: 'kk',
-        badge: 'ҚР Азаматтық кодексі · Құқықтық анықтамалық',
         title: 'Кепіл және кепілдік: айырмашылығы неде',
-        subtitle: 'Қазақстан Республикасы Азаматтық кодексінің нақты баптарына негізделген салыстырмалы құқықтық талдау.',
-        pledgeTitle: 'Кепіл',
-        pledgeDesc: 'Борышкер міндеттемені орындамаған жағдайда несие берушінің кепілге қойылған мүлік құнынан қанағаттану алуға басым құқығы бар қамтамасыз ету тәсілі (ҚР АК 299-бап).',
-        pledgePoints: [
-          'Нысаны — нақты мүлік немесе мүліктік құқықтар (ҚР АК 301-бап).',
-          'Шарт жазбаша жасалады, ал жылжымайтын мүлік кепілі мемлекеттік тіркеуге жатады (ҚР АК 307-бап).',
-          'Несие беруші талапты кепілге қойылған мүлікті өткізу есебінен өндіріп алады.'
+        navBadge: 'ҚР АК · Азаматтық құқық',
+        jumpCore: 'Негізгі ұғымдар',
+        jumpCompare: 'Салыстыру',
+        jumpLaws: 'Заң баптары',
+        jumpPractice: 'Практика',
+        heroTag: '⚖️ ҚР Азаматтық кодексі · Тікелей құқықтық навигатор',
+        heroTitle: 'Кепіл және кепілдік: айырмашылығы неде',
+        heroSub: 'Міндеттемелердің орындалуын қамтамасыз ету тәсілдерінің құқықтық табиғаты, айырмашылықтары және «Әділет» жүйесіндегі дәл баптарға тікелей сілтемелер.',
+        ctaLaws: 'Баптарға өту (#z-сілтеме)',
+        ctaCompare: 'Салыстырмалы кесте',
+        statPledgeCode: '299–328 баптар',
+        statPledgeLbl: 'Кепіл · Мүліктік тірек',
+        statGuarCode: '329–336 баптар',
+        statGuarLbl: 'Кепілдік · Тұлғалық жауап',
+        coreTitle: 'Негізгі құқықтық институттар',
+        coreSub: 'Әрқайсысының мәні, қолдану тәртібі және тікелей заң баптары',
+        pledgeBadge: 'Мүліктік қамтамасыз ету',
+        pledgeTitle: 'Кепіл (Залог)',
+        pledgeDesc: 'Борышкер міндеттемені орындамаған жағдайда несие берушінің кепілге қойылған мүлік құнынан басым тәртіппен қанағаттану алу құқығы (ҚР АК 299-бап).',
+        pledgeList: [
+          'Нысанасы — жылжымалы/жылжымайтын мүлік немесе мүліктік құқықтар (301-бап).',
+          'Шарт жазбаша жасалады, жылжымайтын мүлікке тіркеу қолданылады (307-бап).',
+          'Негізгі өндіріп алу тетігі — кепіл мүлкінің құны.'
         ],
-        pledgeLinkCodes: ['299', '301', '307'],
-        guarTitle: 'Кепілдік',
-        guarDesc: 'Кепілгердің басқа тұлғаның (борышкердің) міндеттемені орындауы үшін несие беруші алдында толық немесе ішінара жауап беруге міндеттенуі (ҚР АК 329-бап).',
-        guarPoints: [
-          'Негізі — нақты зат емес, кепілгер тұлғаның жеке міндеттемесі.',
-          'Кепілдік кезінде борышкер мен кепілгер несие беруші алдында ортақ (солидарлы) жауап береді (ҚР АК 329, 332-баптар).',
-          'Ал кепілгерлік (поручительство) кезінде жауапкершілік субсидиарлық сипатта болады (ҚР АК 330-бап).'
+        pledgeCodes: ['299', '301', '307'],
+        guarBadge: 'Міндеттемелік қамтамасыз ету',
+        guarTitle: 'Кепілдік (Гарантия)',
+        guarDesc: 'Кепілгердің басқа тұлғаның (борышкердің) міндеттемесі орындалуы үшін несие беруші алдында толық немесе ішінара жауап беру міндеттемесі (ҚР АК 329-бап).',
+        guarList: [
+          'Бөлек мүлікті оқшаулауға емес, тұлғаның жауапкершілігіне сүйенеді.',
+          'Кепілдік кезінде борышкер мен кепілгер ортақ (солидарлы) жауап береді (329, 332-баптар).',
+          'Кепілгерлік (поручительство) кезінде субсидиарлық жауапкершілік қарастырылған (330-бап).'
         ],
-        guarLinkCodes: ['329', '330', '332'],
-        tableTitle: 'Салыстырмалы кесте',
-        tableDesc: 'ҚР Азаматтық кодексі бойынша негізгі айырмашылықтар',
-        thCrit: 'Салыстыру өлшемі',
-        thPledge: 'Кепіл (299–328-баптар)',
-        thGuar: 'Кепілдік (329–336-баптар)',
+        guarCodes: ['329', '330', '332'],
+        compTitle: 'Салыстырмалы талдау кестесі',
+        compSub: 'Өлшем бойынша сүзгілеп, айырмашылықтарды тез салыстырыңыз',
+        thAttr: 'Белгісі',
+        thP: 'Кепіл (299–328 баптар)',
+        thG: 'Кепілдік (329–336 баптар)',
+        filters: [
+          { id: 'all', label: 'Барлығы' },
+          { id: 'object', label: 'Нысаны мен тірегі' },
+          { id: 'liability', label: 'Жауапкершілік' }
+        ],
         rows: [
-          ['Құқықтық негізі', 'ҚР АК 299-бап', 'ҚР АК 329-бап'],
-          ['Қамтамасыз ету көзі', 'Нақты мүлік (жылжымалы, жылжымайтын, құқықтар)', 'Кепілгердің жеке міндеттемесі мен барлық мүлкі'],
-          ['Жауапкершілік түрі', 'Кепіл затының құны шегінде', 'Борышкермен бірге ортақ (солидарлы) жауапкершілік'],
-          ['Тіркеу талабы', 'Заңда көзделген жағдайда тіркеледі (ҚР АК 307-бап)', 'Жазбаша нысан жеткілікті (ҚР АК 331-бап)']
+          { cat: 'object', attr: 'Негізгі баптар', p: 'ҚР АК 299–328-баптар (негізі — 299-бап)', g: 'ҚР АК 329–336-баптар (негізі — 329-бап)' },
+          { cat: 'object', attr: 'Қамтамасыз ету көзі', p: 'Нақты мүлік немесе мүліктік құқықтар (301-бап)', g: 'Кепілгердің жеке міндеттемесі мен мүлкі' },
+          { cat: 'object', attr: 'Тіркеу талабы', p: 'Заңда көзделгенде тіркеледі (307-бап)', g: 'Жазбаша шарт нысаны қолданылады' },
+          { cat: 'liability', attr: 'Жауапкершілік сипаты', p: 'Кепіл мүлкінің құны шегінде', g: 'Борышкермен бірге ортақ (солидарлы) жауапкершілік (329, 332-баптар)' }
         ],
-        lawsTitle: 'ҚР Азаматтық кодексінің тікелей баптары (Әділет АҚЖ)',
-        lawsDesc: 'Бапты басқанда «Әділет» жүйесіндегі дәл сол баптың мәтіні ашылады:',
-        openLabel: 'Әділеттен бапты ашу ↗',
-        footer: 'ҚР Азаматтық кодексі (Жалпы бөлім) негізінде дайындалды · Nurtas.html'
+        lawsTitle: 'ҚР Азаматтық кодексінің тікелей баптары',
+        lawsSub: 'Әр карточка «Әділет» жүйесіндегі нақты баптың орнына (#z-якорь) апарады',
+        openLaw: 'Әділеттен дәл осы бапты ашу ↗',
+        pracTitle: 'Құқықтық казусты тексеру',
+        pracSub: 'Жағдайды оқып, қай қамтамасыз ету тәсілі қолданылатынын анықтаңыз',
+        caseHeading: 'Казус №1',
+        caseDesc: 'Банк несие бергенде борышкердің коммерциялық жылжымайтын мүлкін қамтамасыз етуге қояды, сонда несие төленбесе банк мүліктің құнынан басым құқықпен қанағаттанады. Бұл қай тәсіл?',
+        ansPledge: 'Кепіл (Залог)',
+        ansGuar: 'Кепілдік (Гарантия)',
+        okMsg: 'Дұрыс! Нақты мүлік құнынан басым қанағаттану құқығы — бұл Кепіл (ҚР АК 299, 301, 307-баптар).',
+        warnMsg: 'Нақты мүлік құны есебінен басым қанағаттану алу — Кепілге тән белгі (ҚР АК 299-бап), ал кепілдік тұлғаның жауапкершілігіне негізделеді (329-бап).',
+        footer: 'Қазақстан Республикасының Азаматтық кодексі (Жалпы бөлім) · Nurtas.html'
       },
       ru: {
         lang: 'ru',
-        badge: 'Гражданский кодекс РК · Правовой справочник',
         title: 'Залог и гарантия: в чём разница',
-        subtitle: 'Сравнительный правовой анализ на основе точных статей Гражданского кодекса Республики Казахстан.',
+        navBadge: 'ГК РК · Гражданское право',
+        jumpCore: 'Основы',
+        jumpCompare: 'Сравнение',
+        jumpLaws: 'Статьи закона',
+        jumpPractice: 'Практика',
+        heroTag: '⚖️ Гражданский кодекс РК · Прямой правовой навигатор',
+        heroTitle: 'Залог и гарантия: в чём разница',
+        heroSub: 'Правовая природа способов обеспечения исполнения обязательств, ключевые различия и прямые ссылки на точные статьи в базе «Әділет».',
+        ctaLaws: 'К статьям закона (#z-якорь)',
+        ctaCompare: 'Таблица отличий',
+        statPledgeCode: 'Ст. 299–328',
+        statPledgeLbl: 'Залог · Имущественная опора',
+        statGuarCode: 'Ст. 329–336',
+        statGuarLbl: 'Гарантия · Личная ответственность',
+        coreTitle: 'Ключевые правовые институты',
+        coreSub: 'Суть каждого способа, правовой режим и прямые нормы ГК РК',
+        pledgeBadge: 'Вещно-имущественное обеспечение',
         pledgeTitle: 'Залог',
-        pledgeDesc: 'Способ обеспечения исполнения обязательства, в силу которого кредитор имеет право в случае неисполнения должником обязательства получить удовлетворение из стоимости заложенного имущества (ст. 299 ГК РК).',
-        pledgePoints: [
-          'Предмет — конкретное имущество или имущественные права (ст. 301 ГК РК).',
-          'Договор заключается в письменной форме, а залог недвижимости подлежит государственной регистрации (ст. 307 ГК РК).',
-          'Требование удовлетворяется за счёт стоимости заложенного имущества.'
+        pledgeDesc: 'Право кредитора при неисполнении должником обязательства получить удовлетворение из стоимости заложенного имущества преимущественно перед другими кредиторами (ст. 299 ГК РК).',
+        pledgeList: [
+          'Предмет — движимое/недвижимое имущество или имущественные права (ст. 301 ГК РК).',
+          'Письменная форма договора, а для недвижимости — регистрация (ст. 307 ГК РК).',
+          'Удовлетворение требования за счёт стоимости предмета залога.'
         ],
-        pledgeLinkCodes: ['299', '301', '307'],
+        pledgeCodes: ['299', '301', '307'],
+        guarBadge: 'Лично-обязательственное обеспечение',
         guarTitle: 'Гарантия',
-        guarDesc: 'В силу гарантии гарант обязывается перед кредитором другого лица (должника) отвечать за исполнение обязательства этого лица полностью или частично солидарно с должником (ст. 329 ГК РК).',
-        guarPoints: [
-          'Основа — личное обязательство гаранта, а не конкретная выделенная вещь.',
-          'По гарантии гарант и должник несут солидарную ответственность перед кредитором (ст. 329, 332 ГК РК).',
-          'При поручительстве ответственность носит субсидиарный характер (ст. 330 ГК РК).'
+        guarDesc: 'Обязанность гаранта перед кредитором другого лица (должника) отвечать за исполнение обязательства этого лица полностью или частично солидарно с должником (ст. 329 ГК РК).',
+        guarList: [
+          'Опирается на ответственность лица, а не на обособленную вещь.',
+          'По гарантии гарант и должник отвечают солидарно (ст. 329, 332 ГК РК).',
+          'При поручительстве предусмотрена субсидиарная ответственность (ст. 330 ГК РК).'
         ],
-        guarLinkCodes: ['329', '330', '332'],
-        tableTitle: 'Сравнительная таблица',
-        tableDesc: 'Ключевые отличия по Гражданскому кодексу РК',
-        thCrit: 'Критерий сравнения',
-        thPledge: 'Залог (ст. 299–328 ГК РК)',
-        thGuar: 'Гарантия (ст. 329–336 ГК РК)',
+        guarCodes: ['329', '330', '332'],
+        compTitle: 'Сравнительная таблица',
+        compSub: 'Фильтруйте по критерию для быстрой проверки отличий',
+        thAttr: 'Критерий',
+        thP: 'Залог (ст. 299–328 ГК РК)',
+        thG: 'Гарантия (ст. 329–336 ГК РК)',
+        filters: [
+          { id: 'all', label: 'Все' },
+          { id: 'object', label: 'Предмет и опора' },
+          { id: 'liability', label: 'Ответственность' }
+        ],
         rows: [
-          ['Правовая норма', 'Статья 299 ГК РК', 'Статья 329 ГК РК'],
-          ['Источник обеспечения', 'Конкретное имущество или имущественные права', 'Личное обязательство и имущество гаранта'],
-          ['Характер ответственности', 'В пределах стоимости предмета залога', 'Солидарная ответственность с должником'],
-          ['Регистрация', 'Требуется в случаях, установленных законом (ст. 307 ГК РК)', 'Достаточно письменной формы (ст. 331 ГК РК)']
+          { cat: 'object', attr: 'Основные статьи', p: 'Ст. 299–328 ГК РК (основа — ст. 299)', g: 'Ст. 329–336 ГК РК (основа — ст. 329)' },
+          { cat: 'object', attr: 'Источник обеспечения', p: 'Конкретное имущество или имущественные права (ст. 301)', g: 'Личное обязательство и имущество гаранта' },
+          { cat: 'object', attr: 'Регистрация', p: 'В случаях, предусмотренных законом (ст. 307)', g: 'Письменная форма договора' },
+          { cat: 'liability', attr: 'Характер ответственности', p: 'В пределах стоимости заложенного имущества', g: 'Солидарная ответственность с должником (ст. 329, 332)' }
         ],
-        lawsTitle: 'Прямые ссылки на статьи ГК РК (ИПС «Әділет»)',
-        lawsDesc: 'Нажмите на карточку, чтобы перейти непосредственно к нужной статье в официальной базе «Әділет»:',
-        openLabel: 'Открыть статью в Әділет ↗',
-        footer: 'Подготовлено на основе Гражданского кодекса РК (Общая часть) · Nurtas.html'
+        lawsTitle: 'Прямые ссылки на статьи ГК РК',
+        lawsSub: 'Каждая карточка ведёт к конкретной статье в базе «Әділет» по якорю #z',
+        openLaw: 'Открыть точную статью в Әділет ↗',
+        pracTitle: 'Проверка правового казуса',
+        pracSub: 'Определите применимый способ обеспечения обязательства',
+        caseHeading: 'Казус №1',
+        caseDesc: 'При выдаче займа в обеспечение передаётся коммерческая недвижимость должника, чтобы при просрочке кредитор получил удовлетворение из её стоимости преимущественно. О каком способе идёт речь?',
+        ansPledge: 'Залог',
+        ansGuar: 'Гарантия',
+        okMsg: 'Верно! Преимущественное удовлетворение из стоимости конкретного имущества — признак Залога (ст. 299, 301, 307 ГК РК).',
+        warnMsg: 'Преимущественное получение из стоимости конкретной вещи относится к Залогу (ст. 299 ГК РК), тогда как гарантия строится на ответственности лица (ст. 329 ГК РК).',
+        footer: 'Гражданский кодекс Республики Казахстан (Общая часть) · Nurtas.html'
       },
       en: {
         lang: 'en',
-        badge: 'Civil Code of Kazakhstan · Legal Reference',
         title: 'Pledge vs Guarantee: What Is the Difference',
-        subtitle: 'A comparative legal guide grounded in exact articles of the Civil Code of the Republic of Kazakhstan.',
+        navBadge: 'Civil Code RK · Civil Law',
+        jumpCore: 'Core Concepts',
+        jumpCompare: 'Comparison',
+        jumpLaws: 'Statute Articles',
+        jumpPractice: 'Practice',
+        heroTag: '⚖️ Civil Code of Kazakhstan · Direct Legal Navigator',
+        heroTitle: 'Pledge vs Guarantee: What Is the Difference',
+        heroSub: 'Legal nature of obligations security mechanisms, key distinctions, and direct links to exact articles on Adilet.',
+        ctaLaws: 'Jump to Articles (#z-anchor)',
+        ctaCompare: 'Comparison Table',
+        statPledgeCode: 'Arts. 299–328',
+        statPledgeLbl: 'Pledge · Asset-Backed',
+        statGuarCode: 'Arts. 329–336',
+        statGuarLbl: 'Guarantee · Personal Liability',
+        coreTitle: 'Core Legal Institutions',
+        coreSub: 'Core meaning, legal rules, and direct statutory provisions under the Civil Code of RK',
+        pledgeBadge: 'Asset-Backed Security',
         pledgeTitle: 'Pledge (Залог / Кепіл)',
-        pledgeDesc: 'A security mechanism under which the creditor has the right, if the debtor defaults, to obtain satisfaction from the value of the pledged property on a priority basis (Art. 299 of the Civil Code of RK).',
-        pledgePoints: [
-          'Subject matter — specific property or property rights (Art. 301 Civil Code RK).',
-          'Must be in writing, and a pledge of immovable property requires state registration (Art. 307 Civil Code RK).',
-          'Recovery is enforced against the value of the specific pledged asset.'
+        pledgeDesc: 'Creditor’s priority right, upon debtor default, to obtain satisfaction from the value of pledged property ahead of other creditors (Art. 299 Civil Code RK).',
+        pledgeList: [
+          'Subject — movable/immovable property or property rights (Art. 301 Civil Code RK).',
+          'Written agreement required; registration applies where prescribed by law (Art. 307 Civil Code RK).',
+          'Satisfaction is derived from the value of the pledged asset.'
         ],
-        pledgeLinkCodes: ['299', '301', '307'],
+        pledgeCodes: ['299', '301', '307'],
+        guarBadge: 'Personal Liability Security',
         guarTitle: 'Guarantee (Гарантия / Кепілдік)',
-        guarDesc: 'Under a guarantee, the guarantor undertakes before the creditor of another person (the debtor) to be liable jointly and severally with the debtor for the performance of the obligation (Art. 329 of the Civil Code of RK).',
-        guarPoints: [
-          'Basis — personal obligation of the guarantor rather than a specific encumbered asset.',
-          'Under Kazakh law, a guarantee creates joint and several (solidary) liability with the debtor (Arts. 329, 332 Civil Code RK).',
-          'By contrast, suretyship (поручительство) creates subsidiary liability (Art. 330 Civil Code RK).'
+        guarDesc: 'Guarantor’s undertaking toward the debtor’s creditor to be liable, in whole or in part, jointly and severally with the debtor for performance (Art. 329 Civil Code RK).',
+        guarList: [
+          'Rests on personal liability of the guarantor rather than an isolated asset.',
+          'Under a guarantee, guarantor and debtor bear joint and several liability (Arts. 329, 332).',
+          'Suretyship (поручительство) provides subsidiary liability (Art. 330).'
         ],
-        guarLinkCodes: ['329', '330', '332'],
-        tableTitle: 'Comparison Table',
-        tableDesc: 'Key legal distinctions under the Civil Code of Kazakhstan',
-        thCrit: 'Criterion',
-        thPledge: 'Pledge (Arts. 299–328)',
-        thGuar: 'Guarantee (Arts. 329–336)',
+        guarCodes: ['329', '330', '332'],
+        compTitle: 'Comparative Legal Matrix',
+        compSub: 'Filter by criterion to inspect key differences quickly',
+        thAttr: 'Criterion',
+        thP: 'Pledge (Arts. 299–328)',
+        thG: 'Guarantee (Arts. 329–336)',
+        filters: [
+          { id: 'all', label: 'All' },
+          { id: 'object', label: 'Subject & Basis' },
+          { id: 'liability', label: 'Liability' }
+        ],
         rows: [
-          ['Primary Statutory Provision', 'Article 299 Civil Code RK', 'Article 329 Civil Code RK'],
-          ['Source of Security', 'Specific property or property rights', 'Personal obligation and assets of the guarantor'],
-          ['Nature of Liability', 'Limited to the value of the pledged property', 'Joint and several (solidary) liability with the debtor'],
-          ['Registration Requirement', 'Required when prescribed by law (Art. 307)', 'Written form is sufficient (Art. 331)']
+          { cat: 'object', attr: 'Key Articles', p: 'Arts. 299–328 Civil Code RK (core: Art. 299)', g: 'Arts. 329–336 Civil Code RK (core: Art. 329)' },
+          { cat: 'object', attr: 'Source of Security', p: 'Specific property or property rights (Art. 301)', g: 'Guarantor’s personal obligation and assets' },
+          { cat: 'object', attr: 'Registration', p: 'Where required by statute (Art. 307)', g: 'Written form of agreement' },
+          { cat: 'liability', attr: 'Nature of Liability', p: 'Up to the value of the pledged property', g: 'Joint and several liability with debtor (Arts. 329, 332)' }
         ],
-        lawsTitle: 'Direct Links to Civil Code Articles (Adilet Official Database)',
-        lawsDesc: 'Click any card below to jump directly to the exact article in the official Adilet legal database:',
-        openLabel: 'Open exact article in Adilet ↗',
-        footer: 'Based on the Civil Code of the Republic of Kazakhstan (General Part) · Nurtas.html'
+        lawsTitle: 'Direct Links to Civil Code Articles',
+        lawsSub: 'Each card jumps directly to the exact article on Adilet via #z-anchor',
+        openLaw: 'Open exact article on Adilet ↗',
+        pracTitle: 'Legal Case Check',
+        pracSub: 'Read the scenario and identify the applicable security mechanism',
+        caseHeading: 'Case No. 1',
+        caseDesc: 'A loan is secured by the debtor’s commercial real estate so that upon default the creditor obtains priority satisfaction from the property’s value. Which mechanism is this?',
+        ansPledge: 'Pledge',
+        ansGuar: 'Guarantee',
+        okMsg: 'Correct! Priority satisfaction from the value of specific property defines a Pledge (Arts. 299, 301, 307 Civil Code RK).',
+        warnMsg: 'Priority satisfaction from the value of specific property belongs to a Pledge (Art. 299), whereas a guarantee rests on personal liability (Art. 329).',
+        footer: 'Civil Code of the Republic of Kazakhstan (General Part) · Nurtas.html'
       }
     };
 
+    let currentLang = 'kk';
+    let currentFilter = 'all';
+
     function renderChips(codes, lang) {
       return codes.map(code => {
-        const art = lawArticles.find(a => a.code === code)[lang];
-        return `<a class="law-chip" href="${art.url}" target="_blank" rel="noopener noreferrer">${art.num} ↗</a>`;
+        const item = articles.find(a => a.code === code)[lang];
+        return `<a class="law-chip" href="${item.url}" target="_blank" rel="noopener noreferrer">${item.num} ↗</a>`;
       }).join('');
     }
 
-    function setLang(lang) {
-      const d = content[lang];
-      document.documentElement.lang = d.lang;
-      document.title = d.title;
-      document.getElementById('law-badge').textContent = d.badge;
-      document.getElementById('hero-title').textContent = d.title;
-      document.getElementById('hero-subtitle').textContent = d.subtitle;
+    function renderFilters(lang) {
+      const d = i18n[lang];
+      document.getElementById('filter-bar').innerHTML = d.filters.map(f => `
+        <button class="filter-btn ${currentFilter === f.id ? 'active' : ''}" onclick="setFilter('${f.id}')">${f.label}</button>
+      `).join('');
+    }
 
-      document.getElementById('pledge-title').textContent = d.pledgeTitle;
-      document.getElementById('pledge-desc').textContent = d.pledgeDesc;
-      document.getElementById('pledge-points').innerHTML = d.pledgePoints.map(x => `<li>${x}</li>`).join('');
-      document.getElementById('pledge-links').innerHTML = renderChips(d.pledgeLinkCodes, lang);
+    function renderTable(lang) {
+      const d = i18n[lang];
+      const filtered = currentFilter === 'all' ? d.rows : d.rows.filter(r => r.cat === currentFilter);
+      document.getElementById('comp-tbody').innerHTML = filtered.map(r => `
+        <tr>
+          <td><strong>${r.attr}</strong></td>
+          <td>${r.p}</td>
+          <td>${r.g}</td>
+        </tr>
+      `).join('');
+    }
 
-      document.getElementById('guarantee-title').textContent = d.guarTitle;
-      document.getElementById('guarantee-desc').textContent = d.guarDesc;
-      document.getElementById('guarantee-points').innerHTML = d.guarPoints.map(x => `<li>${x}</li>`).join('');
-      document.getElementById('guarantee-links').innerHTML = renderChips(d.guarLinkCodes, lang);
-
-      document.getElementById('table-title').textContent = d.tableTitle;
-      document.getElementById('table-desc').textContent = d.tableDesc;
-      document.getElementById('th-crit').textContent = d.thCrit;
-      document.getElementById('th-pledge').textContent = d.thPledge;
-      document.getElementById('th-guar').textContent = d.thGuar;
-      document.getElementById('comp-body').innerHTML = d.rows
-        .map(r => `<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td></tr>`)
-        .join('');
-
-      document.getElementById('laws-title').textContent = d.lawsTitle;
-      document.getElementById('laws-desc').textContent = d.lawsDesc;
-      document.getElementById('articles-grid').innerHTML = lawArticles.map(item => {
-        const a = item[lang];
+    function renderArticles(lang) {
+      const d = i18n[lang];
+      document.getElementById('articles-grid').innerHTML = articles.map(a => {
+        const loc = a[lang];
         return `
-          <a class="article-link" href="${a.url}" target="_blank" rel="noopener noreferrer">
-            <span class="article-num">${a.num}</span>
-            <div class="article-title">${a.title}</div>
-            <span class="article-cta">${d.openLabel}</span>
+          <a class="article-card" href="${loc.url}" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="article-top">
+                <span class="article-code">${loc.num}</span>
+                <span class="article-anchor">${a.anchor}</span>
+              </div>
+              <div class="article-name">${loc.name}</div>
+              <div class="article-summary">${loc.sum}</div>
+            </div>
+            <div class="article-go">${d.openLaw}</div>
           </a>
         `;
       }).join('');
+    }
 
-      document.getElementById('footer-text').textContent = d.footer;
+    function setFilter(filterId) {
+      currentFilter = filterId;
+      renderFilters(currentLang);
+      renderTable(currentLang);
+    }
+
+    function checkCase(choice) {
+      const d = i18n[currentLang];
+      const box = document.getElementById('case-result');
+      box.classList.remove('ok', 'warn', 'show');
+      if (choice === 'pledge') {
+        box.textContent = d.okMsg;
+        box.classList.add('ok', 'show');
+      } else {
+        box.textContent = d.warnMsg;
+        box.classList.add('warn', 'show');
+      }
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      const d = i18n[lang];
+      document.documentElement.lang = d.lang;
+      document.title = d.title;
+
+      document.getElementById('nav-badge').textContent = d.navBadge;
+      document.getElementById('jump-core').textContent = d.jumpCore;
+      document.getElementById('jump-compare').textContent = d.jumpCompare;
+      document.getElementById('jump-laws').textContent = d.jumpLaws;
+      document.getElementById('jump-practice').textContent = d.jumpPractice;
+
+      document.getElementById('hero-tag').textContent = d.heroTag;
+      document.getElementById('hero-title').textContent = d.heroTitle;
+      document.getElementById('hero-sub').textContent = d.heroSub;
+      document.getElementById('cta-laws').textContent = d.ctaLaws;
+      document.getElementById('cta-compare').textContent = d.ctaCompare;
+
+      document.getElementById('stat-pledge-code').textContent = d.statPledgeCode;
+      document.getElementById('stat-pledge-lbl').textContent = d.statPledgeLbl;
+      document.getElementById('stat-guar-code').textContent = d.statGuarCode;
+      document.getElementById('stat-guar-lbl').textContent = d.statGuarLbl;
+
+      document.getElementById('core-title').textContent = d.coreTitle;
+      document.getElementById('core-sub').textContent = d.coreSub;
+
+      document.getElementById('pledge-badge').textContent = d.pledgeBadge;
+      document.getElementById('pledge-title').textContent = d.pledgeTitle;
+      document.getElementById('pledge-desc').textContent = d.pledgeDesc;
+      document.getElementById('pledge-list').innerHTML = d.pledgeList.map(li => `<li>${li}</li>`).join('');
+      document.getElementById('pledge-chips').innerHTML = renderChips(d.pledgeCodes, lang);
+
+      document.getElementById('guar-badge').textContent = d.guarBadge;
+      document.getElementById('guar-title').textContent = d.guarTitle;
+      document.getElementById('guar-desc').textContent = d.guarDesc;
+      document.getElementById('guar-list').innerHTML = d.guarList.map(li => `<li>${li}</li>`).join('');
+      document.getElementById('guar-chips').innerHTML = renderChips(d.guarCodes, lang);
+
+      document.getElementById('comp-title').textContent = d.compTitle;
+      document.getElementById('comp-sub').textContent = d.compSub;
+      document.getElementById('th-attr').textContent = d.thAttr;
+      document.getElementById('th-p').textContent = d.thP;
+      document.getElementById('th-g').textContent = d.thG;
+
+      renderFilters(lang);
+      renderTable(lang);
+
+      document.getElementById('laws-title').textContent = d.lawsTitle;
+      document.getElementById('laws-sub').textContent = d.lawsSub;
+      renderArticles(lang);
+
+      document.getElementById('prac-title').textContent = d.pracTitle;
+      document.getElementById('prac-sub').textContent = d.pracSub;
+      document.getElementById('case-heading').textContent = d.caseHeading;
+      document.getElementById('case-desc').textContent = d.caseDesc;
+      document.getElementById('ans-pledge').textContent = d.ansPledge;
+      document.getElementById('ans-guar').textContent = d.ansGuar;
+      document.getElementById('case-result').classList.remove('show');
+
+      document.getElementById('footer').textContent = d.footer;
 
       ['kk', 'ru', 'en'].forEach(code => {
         document.getElementById(`btn-${code}`).classList.toggle('active', code === lang);
@@ -613,3 +1144,9 @@
   </script>
 </body>
 </html>
+"""
+
+with open("Nurtas.html", "w", encoding="utf-8") as f:
+    f.write(rich_html)
+
+print("Rich Nurtas.html saved successfully.")
