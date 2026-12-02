@@ -637,7 +637,7 @@
     <!-- 3. DIRECT LAW LINKS -->
     <section id="statutes">
       <h2 class="section-title" id="sec3-title">ҚР Азаматтық кодексінің тікелей баптары («Әділет» АҚЖ)</h2>
-      <p class="section-subtitle" id="sec3-sub">Әр сілтеме кодекстің басына емес, якорь (#z) арқылы дәл сол баптың өзіне апарады</p>
+      <p class="section-subtitle" id="sec3-sub">Әр сілтеме кодекстің басына емес, мәтін фрагменті (#:~:text=...) арқылы дәл сол баптың тақырыбына бірден түседі</p>
 
       <div class="law-grid" id="law-grid"></div>
     </section>
@@ -669,55 +669,200 @@
   </footer>
 
   <script>
-    // Әділет жүйесіндегі ҚР АК (Жалпы бөлім, K940001000_) нақты баптарына тікелей якорь-сілтемелер:
+    // Әділет (adilet.zan.kz) сайтында динамикалық жүктелетін үлкен кодекстерде ішкі якорьлар тілге қарай ауысып кетеді,
+    // сондықтан әр тілдегі нақты ресми тақырыпқа #:~:text=... (Text Fragment) арқылы бағыттау дәл сол бапқа апарады:
     const statutesData = [
       {
         code: '299',
-        kk: { num: 'ҚР АК 299-бап', tag: 'Кепіл', title: 'Кепіл ұғымы', desc: 'Борышкер міндеттемені орындамаса, несие берушінің кепіл мүлкі құнынан басым қанағаттану құқығы.', url: 'https://adilet.zan.kz/kaz/docs/K940001000_#z833' },
-        ru: { num: 'Ст. 299 ГК РК', tag: 'Залог', title: 'Понятие залога', desc: 'Преимущественное право кредитора получить удовлетворение из стоимости заложенного имущества.', url: 'https://adilet.zan.kz/rus/docs/K940001000_#z833' },
-        en: { num: 'Art. 299 CC RK', tag: 'Pledge', title: 'Concept of Pledge', desc: 'Creditor’s priority right to satisfaction from the value of pledged property upon default.', url: 'https://adilet.zan.kz/eng/docs/K940001000_#z833' }
+        kk: {
+          num: 'ҚР АК 299-бап',
+          tag: 'Кепіл',
+          title: 'Кепіл ұғымы',
+          desc: 'Борышкер міндеттемені орындамаса, несие берушінің кепіл мүлкі құнынан басым қанағаттану құқығы.',
+          url: 'https://adilet.zan.kz/kaz/docs/K940001000_#:~:text=299-%D0%B1%D0%B0%D0%BF.%20%D0%9A%D0%B5%D0%BF%D1%96%D0%BB%20%D2%B1%D2%93%D1%8B%D0%BC%D1%8B'
+        },
+        ru: {
+          num: 'Ст. 299 ГК РК',
+          tag: 'Залог',
+          title: 'Понятие залога',
+          desc: 'Преимущественное право кредитора получить удовлетворение из стоимости заложенного имущества.',
+          url: 'https://adilet.zan.kz/rus/docs/K940001000_#:~:text=%D0%A1%D1%82%D0%B0%D1%82%D1%8C%D1%8F%20299.%20%D0%9F%D0%BE%D0%BD%D1%8F%D1%82%D0%B8%D0%B5%20%D0%B7%D0%B0%D0%BB%D0%BE%D0%B3%D0%B0'
+        },
+        en: {
+          num: 'Art. 299 CC RK',
+          tag: 'Pledge',
+          title: 'Concept of Pledge',
+          desc: 'Creditor’s priority right to satisfaction from the value of pledged property upon default.',
+          url: 'https://adilet.zan.kz/eng/docs/K940001000_#:~:text=Article%20299.%20Concept%20of%20Pledge'
+        }
       },
       {
         code: '301',
-        kk: { num: 'ҚР АК 301-бап', tag: 'Кепіл', title: 'Кепіл нысанасы', desc: 'Кепілге қойылатын мүлік пен мүліктік құқықтардың түрлері және шектеулері.', url: 'https://adilet.zan.kz/kaz/docs/K940001000_#z839' },
-        ru: { num: 'Ст. 301 ГК РК', tag: 'Залог', title: 'Предмет залога', desc: 'Виды имущества и имущественных прав, которые могут быть предметом залога.', url: 'https://adilet.zan.kz/rus/docs/K940001000_#z839' },
-        en: { num: 'Art. 301 CC RK', tag: 'Pledge', title: 'Subject of Pledge', desc: 'Types of property and property rights eligible to serve as collateral.', url: 'https://adilet.zan.kz/eng/docs/K940001000_#z839' }
+        kk: {
+          num: 'ҚР АК 301-бап',
+          tag: 'Кепіл',
+          title: 'Кепіл нысанасы',
+          desc: 'Кепілге қойылатын мүлік пен мүліктік құқықтардың түрлері және шектеулері.',
+          url: 'https://adilet.zan.kz/kaz/docs/K940001000_#:~:text=301-%D0%B1%D0%B0%D0%BF.%20%D0%9A%D0%B5%D0%BF%D1%96%D0%BB%20%D0%BD%D1%8B%D1%81%D0%B0%D0%BD%D0%B0%D1%81%D1%8B'
+        },
+        ru: {
+          num: 'Ст. 301 ГК РК',
+          tag: 'Залог',
+          title: 'Предмет залога',
+          desc: 'Виды имущества и имущественных прав, которые могут быть предметом залога.',
+          url: 'https://adilet.zan.kz/rus/docs/K940001000_#:~:text=%D0%A1%D1%82%D0%B0%D1%82%D1%8C%D1%8F%20301.%20%D0%9F%D1%80%D0%B5%D0%B4%D0%BC%D0%B5%D1%82%20%D0%B7%D0%B0%D0%BB%D0%BE%D0%B3%D0%B0'
+        },
+        en: {
+          num: 'Art. 301 CC RK',
+          tag: 'Pledge',
+          title: 'Subject of Pledge',
+          desc: 'Types of property and property rights eligible to serve as collateral.',
+          url: 'https://adilet.zan.kz/eng/docs/K940001000_#:~:text=Article%20301.%20Subject%20of%20Pledge'
+        }
       },
       {
         code: '307',
-        kk: { num: 'ҚР АК 307-бап', tag: 'Кепіл', title: 'Кепіл туралы шарттың нысаны мен тіркелуі', desc: 'Кепіл шартының жазбаша нысаны және жылжымайтын мүлік кепілін мемлекеттік тіркеу.', url: 'https://adilet.zan.kz/kaz/docs/K940001000_#z857' },
-        ru: { num: 'Ст. 307 ГК РК', tag: 'Залог', title: 'Форма и регистрация договора о залоге', desc: 'Обязательная письменная форма и государственная регистрация залога недвижимости.', url: 'https://adilet.zan.kz/rus/docs/K940001000_#z857' },
-        en: { num: 'Art. 307 CC RK', tag: 'Pledge', title: 'Form and Registration of Pledge', desc: 'Written form requirement and state registration for real estate pledges.', url: 'https://adilet.zan.kz/eng/docs/K940001000_#z857' }
+        kk: {
+          num: 'ҚР АК 307-бап',
+          tag: 'Кепіл',
+          title: 'Кепіл туралы шарттың нысаны мен тіркелуі',
+          desc: 'Кепіл шартының жазбаша нысаны және жылжымайтын мүлік кепілін мемлекеттік тіркеу.',
+          url: 'https://adilet.zan.kz/kaz/docs/K940001000_#:~:text=307-%D0%B1%D0%B0%D0%BF.%20%D0%9A%D0%B5%D0%BF%D1%96%D0%BB%20%D1%82%D1%83%D1%80%D0%B0%D0%BB%D1%8B%20%D1%88%D0%B0%D1%80%D1%82%D1%82%D1%8B%D2%A3%20%D0%BD%D1%8B%D1%81%D0%B0%D0%BD%D1%8B'
+        },
+        ru: {
+          num: 'Ст. 307 ГК РК',
+          tag: 'Залог',
+          title: 'Форма и регистрация договора о залоге',
+          desc: 'Обязательная письменная форма и государственная регистрация залога недвижимости.',
+          url: 'https://adilet.zan.kz/rus/docs/K940001000_#:~:text=%D0%A1%D1%82%D0%B0%D1%82%D1%8C%D1%8F%20307.%20%D0%A4%D0%BE%D1%80%D0%BC%D0%B0%20%D0%B8%20%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F%20%D0%B4%D0%BE%D0%B3%D0%BE%D0%B2%D0%BE%D1%80%D0%B0%20%D0%BE%20%D0%B7%D0%B0%D0%BB%D0%BE%D0%B3%D0%B5'
+        },
+        en: {
+          num: 'Art. 307 CC RK',
+          tag: 'Pledge',
+          title: 'Form and Registration of Pledge',
+          desc: 'Written form requirement and state registration for real estate pledges.',
+          url: 'https://adilet.zan.kz/eng/docs/K940001000_#:~:text=Article%20307.%20Form%20and%20Registration%20of%20a%20Pledge%20Contract'
+        }
       },
       {
         code: '329',
-        kk: { num: 'ҚР АК 329-бап', tag: 'Кепілдік', title: 'Кепілдік (ұғымы)', desc: 'Кепілгердің борышкермен бірге несие беруші алдында ортақ (солидарлы) жауапкершілігі.', url: 'https://adilet.zan.kz/kaz/docs/K940001000_#z923' },
-        ru: { num: 'Ст. 329 ГК РК', tag: 'Гарантия', title: 'Гарантия (понятие)', desc: 'Обязанность гаранта отвечать перед кредитором солидарно с должником.', url: 'https://adilet.zan.kz/rus/docs/K940001000_#z923' },
-        en: { num: 'Art. 329 CC RK', tag: 'Guarantee', title: 'Guarantee (Concept)', desc: 'Guarantor’s obligation to be jointly and severally liable with the debtor.', url: 'https://adilet.zan.kz/eng/docs/K940001000_#z923' }
+        kk: {
+          num: 'ҚР АК 329-бап',
+          tag: 'Кепілдік',
+          title: 'Кепілдік (ұғымы)',
+          desc: 'Кепілгердің борышкермен бірге несие беруші алдында ортақ (солидарлы) жауапкершілігі.',
+          url: 'https://adilet.zan.kz/kaz/docs/K940001000_#:~:text=329-%D0%B1%D0%B0%D0%BF.%20%D0%9A%D0%B5%D0%BF%D1%96%D0%BB%D0%B4%D1%96%D0%BA'
+        },
+        ru: {
+          num: 'Ст. 329 ГК РК',
+          tag: 'Гарантия',
+          title: 'Гарантия (понятие)',
+          desc: 'Обязанность гаранта отвечать перед кредитором солидарно с должником.',
+          url: 'https://adilet.zan.kz/rus/docs/K940001000_#:~:text=%D0%A1%D1%82%D0%B0%D1%82%D1%8C%D1%8F%20329.%20%D0%93%D0%B0%D1%80%D0%B0%D0%BD%D1%82%D0%B8%D1%8F'
+        },
+        en: {
+          num: 'Art. 329 CC RK',
+          tag: 'Guarantee',
+          title: 'Guarantee (Concept)',
+          desc: 'Guarantor’s obligation to be jointly and severally liable with the debtor.',
+          url: 'https://adilet.zan.kz/eng/docs/K940001000_#:~:text=Article%20329.%20Guarantee'
+        }
       },
       {
         code: '330',
-        kk: { num: 'ҚР АК 330-бап', tag: 'Кепілгерлік', title: 'Кепілгерлік (поручительство)', desc: 'Кепілгерлік кезінде қосымша (субсидиарлық) жауапкершіліктің қолданылу тәртібі.', url: 'https://adilet.zan.kz/kaz/docs/K940001000_#z926' },
-        ru: { num: 'Ст. 330 ГК РК', tag: 'Поручительство', title: 'Поручительство', desc: 'Порядок применения субсидиарной ответственности поручителя перед кредитором.', url: 'https://adilet.zan.kz/rus/docs/K940001000_#z926' },
-        en: { num: 'Art. 330 CC RK', tag: 'Suretyship', title: 'Suretyship', desc: 'Rules on subsidiary liability of a surety toward the creditor.', url: 'https://adilet.zan.kz/eng/docs/K940001000_#z926' }
+        kk: {
+          num: 'ҚР АК 330-бап',
+          tag: 'Кепілгерлік',
+          title: 'Кепілгерлік (поручительство)',
+          desc: 'Кепілгерлік кезінде қосымша (субсидиарлық) жауапкершіліктің қолданылу тәртібі.',
+          url: 'https://adilet.zan.kz/kaz/docs/K940001000_#:~:text=330-%D0%B1%D0%B0%D0%BF.%20%D0%9A%D0%B5%D0%BF%D1%96%D0%BB%D0%B3%D0%B5%D1%80%D0%BB%D1%96%D0%BA'
+        },
+        ru: {
+          num: 'Ст. 330 ГК РК',
+          tag: 'Поручительство',
+          title: 'Поручительство',
+          desc: 'Порядок применения субсидиарной ответственности поручителя перед кредитором.',
+          url: 'https://adilet.zan.kz/rus/docs/K940001000_#:~:text=%D0%A1%D1%82%D0%B0%D1%82%D1%8C%D1%8F%20330.%20%D0%9F%D0%BE%D1%80%D1%83%D1%87%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D1%81%D1%82%D0%B2%D0%BE'
+        },
+        en: {
+          num: 'Art. 330 CC RK',
+          tag: 'Suretyship',
+          title: 'Suretyship',
+          desc: 'Rules on subsidiary liability of a surety toward the creditor.',
+          url: 'https://adilet.zan.kz/eng/docs/K940001000_#:~:text=Article%20330.%20Surety'
+        }
       },
       {
         code: '331',
-        kk: { num: 'ҚР АК 331-бап', tag: 'Кепілдік', title: 'Кепілдік немесе кепілгерлік шарттарының нысаны', desc: 'Жазбаша нысанның сақталмауы шарттың жарамсыздығына әкеп соғады.', url: 'https://adilet.zan.kz/kaz/docs/K940001000_#z929' },
-        ru: { num: 'Ст. 331 ГК РК', tag: 'Гарантия', title: 'Форма договоров гарантии или поручительства', desc: 'Несоблюдение письменной формы влечёт недействительность договора.', url: 'https://adilet.zan.kz/rus/docs/K940001000_#z929' },
-        en: { num: 'Art. 331 CC RK', tag: 'Guarantee', title: 'Form of Guarantee or Suretyship', desc: 'Failure to execute in writing renders the guarantee invalid.', url: 'https://adilet.zan.kz/eng/docs/K940001000_#z929' }
+        kk: {
+          num: 'ҚР АК 331-бап',
+          tag: 'Кепілдік',
+          title: 'Кепілдік немесе кепілгерлік шарттарының нысаны',
+          desc: 'Жазбаша нысанның сақталмауы шарттың жарамсыздығына әкеп соғады.',
+          url: 'https://adilet.zan.kz/kaz/docs/K940001000_#:~:text=331-%D0%B1%D0%B0%D0%BF.'
+        },
+        ru: {
+          num: 'Ст. 331 ГК РК',
+          tag: 'Гарантия',
+          title: 'Форма договоров гарантии или поручительства',
+          desc: 'Несоблюдение письменной формы влечёт недействительность договора.',
+          url: 'https://adilet.zan.kz/rus/docs/K940001000_#:~:text=%D0%A1%D1%82%D0%B0%D1%82%D1%8C%D1%8F%20331.'
+        },
+        en: {
+          num: 'Art. 331 CC RK',
+          tag: 'Guarantee',
+          title: 'Form of Guarantee or Suretyship',
+          desc: 'Failure to execute in writing renders the guarantee invalid.',
+          url: 'https://adilet.zan.kz/eng/docs/K940001000_#:~:text=Article%20331.'
+        }
       },
       {
         code: '332',
-        kk: { num: 'ҚР АК 332-бап', tag: 'Кепілдік', title: 'Кепілгердің жауапкершілігі', desc: 'Борышкер міндеттемені орындамаған кездегі кепілгердің жауапкершілік көлемі.', url: 'https://adilet.zan.kz/kaz/docs/K940001000_#z932' },
-        ru: { num: 'Ст. 332 ГК РК', tag: 'Гарантия', title: 'Ответственность гаранта и поручителя', desc: 'Объём ответственности гаранта при неисполнении обязательства должником.', url: 'https://adilet.zan.kz/rus/docs/K940001000_#z932' },
-        en: { num: 'Art. 332 CC RK', tag: 'Guarantee', title: 'Liability of Guarantor and Surety', desc: 'Scope of liability when the principal debtor fails to perform.', url: 'https://adilet.zan.kz/eng/docs/K940001000_#z932' }
+        kk: {
+          num: 'ҚР АК 332-бап',
+          tag: 'Кепілдік',
+          title: 'Кепілгердің жауапкершілігі',
+          desc: 'Борышкер міндеттемені орындамаған кездегі кепілгердің жауапкершілік көлемі.',
+          url: 'https://adilet.zan.kz/kaz/docs/K940001000_#:~:text=332-%D0%B1%D0%B0%D0%BF.'
+        },
+        ru: {
+          num: 'Ст. 332 ГК РК',
+          tag: 'Гарантия',
+          title: 'Ответственность гаранта и поручителя',
+          desc: 'Объём ответственности гаранта при неисполнении обязательства должником.',
+          url: 'https://adilet.zan.kz/rus/docs/K940001000_#:~:text=%D0%A1%D1%82%D0%B0%D1%82%D1%8C%D1%8F%20332.'
+        },
+        en: {
+          num: 'Art. 332 CC RK',
+          tag: 'Guarantee',
+          title: 'Liability of Guarantor and Surety',
+          desc: 'Scope of liability when the principal debtor fails to perform.',
+          url: 'https://adilet.zan.kz/eng/docs/K940001000_#:~:text=Article%20332.'
+        }
       },
       {
         code: '336',
-        kk: { num: 'ҚР АК 336-бап', tag: 'Кепілдік', title: 'Кепілдік пен кепілгерліктің тоқтатылуы', desc: 'Негізгі міндеттеме тоқтатылғанда немесе шарт өзгергенде кепілдіктің тоқтатылу негіздері.', url: 'https://adilet.zan.kz/kaz/docs/K940001000_#z944' },
-        ru: { num: 'Ст. 336 ГК РК', tag: 'Гарантия', title: 'Прекращение гарантии и поручительства', desc: 'Основания прекращения гарантии с прекращением обеспеченного обязательства.', url: 'https://adilet.zan.kz/rus/docs/K940001000_#z944' },
-        en: { num: 'Art. 336 CC RK', tag: 'Guarantee', title: 'Termination of Guarantee', desc: 'Grounds for termination upon extinction of the secured obligation.', url: 'https://adilet.zan.kz/eng/docs/K940001000_#z944' }
+        kk: {
+          num: 'ҚР АК 336-бап',
+          tag: 'Кепілдік',
+          title: 'Кепілдік пен кепілгерліктің тоқтатылуы',
+          desc: 'Негізгі міндеттеме тоқтатылғанда немесе шарт өзгергенде кепілдіктің тоқтатылу негіздері.',
+          url: 'https://adilet.zan.kz/kaz/docs/K940001000_#:~:text=336-%D0%B1%D0%B0%D0%BF.'
+        },
+        ru: {
+          num: 'Ст. 336 ГК РК',
+          tag: 'Гарантия',
+          title: 'Прекращение гарантии и поручительства',
+          desc: 'Основания прекращения гарантии с прекращением обеспеченного обязательства.',
+          url: 'https://adilet.zan.kz/rus/docs/K940001000_#:~:text=%D0%A1%D1%82%D0%B0%D1%82%D1%8C%D1%8F%20336.'
+        },
+        en: {
+          num: 'Art. 336 CC RK',
+          tag: 'Guarantee',
+          title: 'Termination of Guarantee',
+          desc: 'Grounds for termination upon extinction of the secured obligation.',
+          url: 'https://adilet.zan.kz/eng/docs/K940001000_#:~:text=Article%20336.'
+        }
       }
     ];
 
@@ -764,8 +909,8 @@
           ['Негізгі тәуекел', 'Кепіл мүлкінің нарықтық құны төмендеуі немесе бүлінуі', 'Кепілгердің төлем қабілетінің төмендеуі']
         ],
         sec3Title: 'ҚР Азаматтық кодексінің тікелей баптары («Әділет» АҚЖ)',
-        sec3Sub: 'Әр сілтеме кодекстің басына емес, якорь (#z) арқылы дәл сол баптың өзіне апарады',
-        openLaw: 'Әділеттен бапты ашу ↗',
+        sec3Sub: 'Бапты басқанда «Әділет» ресми базасы ашылып, экран бірден дәл сол баптың тақырыбына түседі',
+        openLaw: 'Әділеттен дәл сол бапты ашу ↗',
         sec4Title: 'Практикалық жағдайлар және өзін-өзі тексеру',
         sec4Sub: 'Нақты өмірлік мысалдар мен қысқаша тест',
         scenarios: [
@@ -842,8 +987,8 @@
           ['Основной риск', 'Снижение рыночной стоимости или утрата предмета залога', 'Неплатёжеспособность самого гаранта']
         ],
         sec3Title: 'Прямые ссылки на статьи ГК РК (ИПС «Әділет»)',
-        sec3Sub: 'Каждая ссылка ведёт через якорь (#z) непосредственно к нужной статье, а не в начало кодекса',
-        openLaw: 'Открыть статью в Әділет ↗',
+        sec3Sub: 'При нажатии открывается база «Әділет» и прокручивается непосредственно к заголовку выбранной статьи',
+        openLaw: 'Открыть точную статью в Әділет ↗',
         sec4Title: 'Практические кейсы и самопроверка',
         sec4Sub: 'Примеры из практики и короткий тест',
         scenarios: [
@@ -886,7 +1031,7 @@
         nav: ['Concepts', 'Comparison', 'Statutes', 'Cases & Quiz', 'FAQ'],
         kicker: 'Civil Code of the Republic of Kazakhstan (General Part) · Legal Reference',
         heroTitle: 'Pledge vs Guarantee: What Is the Difference',
-        heroDesc: 'A structured legal comparison of the two core security instruments under Kazakh civil law, featuring a comparison matrix, practical cases, and direct #z anchor links to exact articles on Adilet.',
+        heroDesc: 'A structured legal comparison of the two core security instruments under Kazakh civil law, featuring a comparison matrix, practical cases, and direct text-fragment links to exact articles on Adilet.',
         btn1: 'Browse Statute Articles',
         btn2: 'Comparison Table',
         sec1Title: 'Core Concepts and Legal Nature',
@@ -920,7 +1065,7 @@
           ['Primary Risk', 'Market depreciation or loss of the pledged property', 'Insolvency of the guarantor']
         ],
         sec3Title: 'Direct Links to Civil Code Articles (Adilet Database)',
-        sec3Sub: 'Each link uses a #z anchor to jump straight to the exact article rather than the top of the Code',
+        sec3Sub: 'Clicking any card opens Adilet and jumps directly to the exact article heading',
         openLaw: 'Open exact article on Adilet ↗',
         sec4Title: 'Practical Scenarios and Self-Check',
         sec4Sub: 'Real-world legal examples and a quick check',
