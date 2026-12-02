@@ -298,6 +298,7 @@
       color: var(--primary);
       border: 1px solid #bfdbfe;
       transition: 0.18s ease;
+      cursor: pointer;
     }
 
     .law-btn:hover {
@@ -358,6 +359,7 @@
       padding: 18px;
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
       transition: 0.18s ease;
+      cursor: pointer;
     }
 
     .law-item:hover {
@@ -516,6 +518,93 @@
       .hero-grid { grid-template-columns: 1fr; }
       .nav-links { display: none; }
     }
+
+    /* ARTICLE READER MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #ffffff;
+      color: #0f172a;
+      max-width: 720px;
+      width: 100%;
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
+      border: 1px solid var(--border);
+    }
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .modal-title {
+      margin: 0;
+      font-size: 1.3rem;
+      color: var(--primary);
+    }
+    .modal-close {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .modal-body {
+      white-space: pre-line;
+      font-size: 0.96rem;
+      line-height: 1.7;
+      color: var(--ink);
+      background: var(--surface-alt);
+      padding: 16px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+    .modal-note {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn-primary-link {
+      background: var(--primary-light);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-copy {
+      background: #ffffff;
+      color: var(--ink);
+      border: 1px solid #cbd5e1;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -559,19 +648,16 @@
       </div>
 
       <div class="hero-illustration">
-        <!-- Кірістірілген SVG: ешқашан бұзылмайды, әрдайым ашылады -->
         <svg viewBox="0 0 360 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pledge and Guarantee Balance">
           <rect x="8" y="8" width="344" height="204" rx="18" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.18)"/>
           <line x1="180" y1="34" x2="180" y2="176" stroke="#93C5FD" stroke-width="5" stroke-linecap="round"/>
           <line x1="130" y1="176" x2="230" y2="176" stroke="#93C5FD" stroke-width="5" stroke-linecap="round"/>
           <line x1="86" y1="66" x2="274" y2="66" stroke="#FBBF24" stroke-width="5" stroke-linecap="round"/>
           <circle cx="180" cy="66" r="8" fill="#FBBF24"/>
-          <!-- Сол жақ: Кепіл (Мүлік) -->
           <line x1="86" y1="66" x2="62" y2="112" stroke="#E2E8F0" stroke-width="2.5"/>
           <line x1="86" y1="66" x2="110" y2="112" stroke="#E2E8F0" stroke-width="2.5"/>
           <path d="M52 112H120C117 129 103 140 86 140C69 140 55 129 52 112Z" fill="#3B82F6"/>
           <path d="M86 84L102 96V110H70V96L86 84Z" fill="#EFF6FF"/>
-          <!-- Оң жақ: Кепілдік (Тұлға) -->
           <line x1="274" y1="66" x2="250" y2="112" stroke="#E2E8F0" stroke-width="2.5"/>
           <line x1="274" y1="66" x2="298" y2="112" stroke="#E2E8F0" stroke-width="2.5"/>
           <path d="M240 112H308C305 129 291 140 274 140C257 140 243 129 240 112Z" fill="#F59E0B"/>
@@ -637,7 +723,7 @@
     <!-- 3. DIRECT LAW LINKS -->
     <section id="statutes">
       <h2 class="section-title" id="sec3-title">ҚР Азаматтық кодексінің тікелей баптары («Әділет» АҚЖ)</h2>
-      <p class="section-subtitle" id="sec3-sub">Әр сілтеме кодекстің басына емес, мәтін фрагменті (#:~:text=...) арқылы дәл сол баптың тақырыбына бірден түседі</p>
+      <p class="section-subtitle" id="sec3-sub">Бапты басқанда сол баптың толық мәтіні мен «Әділет» АҚЖ сілтемесі ашылады</p>
 
       <div class="law-grid" id="law-grid"></div>
     </section>
@@ -664,13 +750,27 @@
     </section>
   </main>
 
+  <!-- ARTICLE READER MODAL -->
+  <div class="modal-backdrop" id="article-modal" onclick="if(event.target===this)closeModal()">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3 class="modal-title" id="m-heading"></h3>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-body" id="m-body"></div>
+      <div class="modal-note" id="m-note"></div>
+      <div class="modal-actions">
+        <a class="btn-primary-link" id="m-adilet-link" href="#" target="_blank" rel="noopener noreferrer"></a>
+        <button class="btn-copy" id="m-copy-btn" onclick="copyArticleQuery()"></button>
+      </div>
+    </div>
+  </div>
+
   <footer>
     <div class="container" id="footer-text">Қазақстан Республикасының Азаматтық кодексі негізінде әзірленген оқу-анықтамалық веб-сайт · Nurtas.html</div>
   </footer>
 
   <script>
-    // Әділет (adilet.zan.kz) сайтында динамикалық жүктелетін үлкен кодекстерде ішкі якорьлар тілге қарай ауысып кетеді,
-    // сондықтан әр тілдегі нақты ресми тақырыпқа #:~:text=... (Text Fragment) арқылы бағыттау дәл сол бапқа апарады:
     const statutesData = [
       {
         code: '299',
@@ -837,390 +937,4 @@
           tag: 'Guarantee',
           title: 'Liability of Guarantor and Surety',
           desc: 'Scope of liability when the principal debtor fails to perform.',
-          url: 'https://adilet.zan.kz/eng/docs/K940001000_#:~:text=Article%20332.%20Liability%20of%20Guarantor%20and%20Surety'
-        }
-      },
-      {
-        code: '336',
-        kk: {
-          num: 'ҚР АК 336-бап',
-          tag: 'Кепілдік',
-          title: 'Кепілдік пен кепілгерліктің тоқтатылуы',
-          desc: 'Негізгі міндеттеме тоқтатылғанда немесе шарт өзгергенде кепілдіктің тоқтатылу негіздері.',
-          url: 'https://adilet.zan.kz/kaz/docs/K940001000_#:~:text=336-%D0%B1%D0%B0%D0%BF.%20%D0%9A%D0%B5%D0%BF%D1%96%D0%BB%D0%B4%D1%96%D0%BA%20%D0%BF%D0%B5%D0%BD%20%D0%BA%D0%B5%D0%BF%D1%96%D0%BB%D0%B3%D0%B5%D1%80%D0%BB%D1%96%D0%BA%D1%82%D1%96%D2%A3%20%D1%82%D0%BE%D2%9B%D1%82%D0%B0%D1%82%D1%8B%D0%BB%D1%83%D1%8B'
-        },
-        ru: {
-          num: 'Ст. 336 ГК РК',
-          tag: 'Гарантия',
-          title: 'Прекращение гарантии и поручительства',
-          desc: 'Основания прекращения гарантии с прекращением обеспеченного обязательства.',
-          url: 'https://adilet.zan.kz/rus/docs/K940001000_#:~:text=%D0%A1%D1%82%D0%B0%D1%82%D1%8C%D1%8F%20336.%20%D0%9F%D1%80%D0%B5%D0%BA%D1%80%D0%B0%D1%89%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B3%D0%B0%D1%80%D0%B0%D0%BD%D1%82%D0%B8%D0%B8%20%D0%B8%20%D0%BF%D0%BE%D1%80%D1%83%D1%87%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D1%81%D1%82%D0%B2%D0%B0'
-        },
-        en: {
-          num: 'Art. 336 CC RK',
-          tag: 'Guarantee',
-          title: 'Termination of Guarantee',
-          desc: 'Grounds for termination upon extinction of the secured obligation.',
-          url: 'https://adilet.zan.kz/eng/docs/K940001000_#:~:text=Article%20336.%20Termination%20of%20Guarantee%20and%20Surety'
-        }
-      }
-    ];
-
-    const siteData = {
-      kk: {
-        lang: 'kk',
-        title: 'Кепіл және кепілдік: айырмашылығы неде',
-        brand: 'Кепіл & Кепілдік',
-        code: 'ҚР АК',
-        nav: ['Ұғымдар', 'Салыстыру', 'Заң баптары', 'Мысалдар & Тест', 'Сұрақ-жауап'],
-        kicker: 'ҚР Азаматтық кодексі (Жалпы бөлім) · Құқықтық анықтамалық',
-        heroTitle: 'Кепіл және кепілдік: айырмашылығы неде',
-        heroDesc: 'Міндеттемелердің орындалуын қамтамасыз етудің екі негізгі тәсілін құқықтық талдау, салыстырмалы кесте, практикалық жағдайлар және «Әділет» жүйесіндегі дәл сол бапқа апаратын тікелей сілтемелер.',
-        btn1: 'Заң баптарына өту',
-        btn2: 'Айырмашылық кестесі',
-        sec1Title: 'Негізгі ұғымдар мен құқықтық табиғаты',
-        sec1Sub: 'Қазақстан Республикасы Азаматтық кодексінің 18-тарауы («Міндеттемелердің орындалуын қамтамасыз ету»)',
-        pPill: 'Мүліктік тәсіл · ҚР АК 299–328-баптар',
-        pTitle: 'Кепіл (Залог)',
-        pDesc: 'Борышкер міндеттемені орындамаған жағдайда несие берушінің кепілге қойылған мүлік құнынан басқа несие берушілердің алдында басым тәртіппен қанағаттану алу құқығы (ҚР АК 299-бап).',
-        pList: [
-          'Қамтамасыз ету тірегі — нақты бөлінген мүлік (пәтер, көлік, жер телімі) немесе мүліктік құқықтар (301-бап).',
-          'Шарт жазбаша жасалады, ал жылжымайтын мүлік кепілі міндетті түрде мемлекеттік тіркеуден өтеді (307-бап).',
-          'Борышкер төлемесе, өндіріп алу кепіл затына бағытталады.'
-        ],
-        pCodes: ['299', '301', '307'],
-        gPill: 'Жеке жауапкершілік тәсілі · ҚР АК 329–336-баптар',
-        gTitle: 'Кепілдік (Гарантия)',
-        gDesc: 'Кепілгердің басқа тұлғаның (борышкердің) міндеттемесі орындалуы үшін несие беруші алдында толық немесе ішінара борышкермен бірге ортақ (солидарлы) жауап беруге міндеттенуі (ҚР АК 329-бап).',
-        gList: [
-          'Қамтамасыз ету тірегі — нақты зат емес, үшінші тұлғаның (кепілгердің) жеке міндеттемесі.',
-          'Кепілдік шарты жазбаша нысанда жасалуы тиіс, әйтпесе жарамсыз деп танылады (331-бап).',
-          'Кепілдікте — ортақ (солидарлы), ал кепілгерлікте (330-бап) — қосымша (субсидиарлық) жауапкершілік қолданылады.'
-        ],
-        gCodes: ['329', '330', '331', '332'],
-        sec2Title: 'Салыстырмалы кесте',
-        sec2Sub: 'Екі институттың негізгі айырмашылықтары',
-        th: ['Салыстыру өлшемі', 'Кепіл', 'Кепілдік'],
-        rows: [
-          ['Құқықтық негізі', 'ҚР АК 299–328-баптар', 'ҚР АК 329–336-баптар'],
-          ['Қамтамасыз ету көзі', 'Нақты мүлік немесе мүліктік құқық', 'Кепілгердің жеке міндеттемесі және оның барлық мүлкі'],
-          ['Жауапкершілік сипаты', 'Кепіл затының құны шегінде', 'Борышкермен бірге ортақ (солидарлы) жауапкершілік'],
-          ['Тіркеу талабы', 'Заңда көзделген жағдайда тіркеледі (307-бап)', 'Мемлекеттік тіркеу талап етілмейді, жазбаша нысан жеткілікті (331-бап)'],
-          ['Негізгі тәуекел', 'Кепіл мүлкінің нарықтық құны төмендеуі немесе бүлінуі', 'Кепілгердің төлем қабілетінің төмендеуі']
-        ],
-        sec3Title: 'ҚР Азаматтық кодексінің тікелей баптары («Әділет» АҚЖ)',
-        sec3Sub: 'Бапты басқанда «Әділет» ресми базасы ашылып, экран бірден дәл сол баптың тақырыбына түседі',
-        openLaw: 'Әділеттен дәл сол бапты ашу ↗',
-        sec4Title: 'Практикалық жағдайлар және өзін-өзі тексеру',
-        sec4Sub: 'Нақты өмірлік мысалдар мен қысқаша тест',
-        scenarios: [
-          { title: '1-мысал: Ипотекалық несие', text: 'Азамат банктен пәтер сатып алуға несие алып, сол пәтерді банкке қамтамасыз етуге қояды. Пәтер мемлекеттік тіркеуге алынады — бұл Кепіл (299, 307-баптар).' },
-          { title: '2-мысал: Бизнес-несиеге серіктестің кепілдігі', text: 'ЖШС несие алғанда оның құрылтайшысы несие шарты бойынша банк алдында ортақ жауап беруге жазбаша міндеттенеді — бұл Кепілдік (329, 331-баптар).' },
-          { title: '3-мысал: Аралас қамтамасыз ету', text: 'Ірі қарыздарда банк бір мезгілде автокөлікті кепілге алып, қосымша үшінші тұлғаның кепілдігін рәсімдей алады.' }
-        ],
-        quizHeading: 'Білімді тексеру (2 сұрақ)',
-        quizSub: 'Дұрыс нұсқаны таңдаңыз:',
-        quizzes: [
-          {
-            q: '1. Қай жағдайда несие беруші талапты нақты мүлік құнынан басым тәртіппен өндіріп алады?',
-            opts: [
-              { label: 'Кепіл кезінде (ҚР АК 299-бап)', ok: true, fb: 'Дұрыс! ҚР АК 299-бабына сәйкес кепіл ұстаушы кепіл мүлкі құнынан басым қанағаттану құқығына ие.' },
-              { label: 'Кепілдік кезінде (ҚР АК 329-бап)', ok: false, fb: 'Қате. Кепілдік нақты затқа емес, кепілгердің жеке жауапкершілігіне негізделеді.' }
-            ]
-          },
-          {
-            q: '2. ҚР АК 329-бабы бойынша кепілдік шартында кепілгер мен борышкер несие беруші алдында қалай жауап береді?',
-            opts: [
-              { label: 'Ортақ (солидарлы) жауап береді', ok: true, fb: 'Дұрыс! ҚР АК 329-бабы бойынша кепілдік ортақ (солидарлы) жауапкершілік туындатады, ал субсидиарлық жауапкершілік кепілгерлікке (330-бап) тән.' },
-              { label: 'Тек субсидиарлық жауап береді', ok: false, fb: 'Қате. Субсидиарлық жауапкершілік ҚР АК 330-бабындағы кепілгерлікке (поручительство) тән.' }
-            ]
-          }
-        ],
-        sec5Title: 'Жиі қойылатын сұрақтар',
-        sec5Sub: 'Құқықтық тәжірибеде жиі кездесетін сұрақтарға қысқаша жауаптар',
-        faqs: [
-          { q: 'Кепілдік пен кепілгерліктің айырмашылығы неде?', a: 'ҚР АК 329-бабына сәйкес кепілдік кезінде кепілгер борышкермен бірге ортақ (солидарлы) жауап береді. Ал ҚР АК 330-бабы бойынша кепілгерлік (поручительство) кезінде жауапкершілік субсидиарлық (қосымша) сипатта болады.' },
-          { q: 'Ауызша берілген кепілдік жарамды ма?', a: 'Жоқ. ҚР АК 331-бабына сәйкес кепілдік немесе кепілгерлік шарттары жазбаша нысанда жасалуы тиіс. Жазбаша нысанды сақтамау шарттың жарамсыздығына әкеледі.' },
-          { q: 'Негізгі қарыз толық өтелсе, кепіл мен кепілдік не болады?', a: 'Екеуі де негізгі міндеттемеге тәуелді (акцессорлық) сипатта болғандықтан, негізгі міндеттеме тоқтатылған сәттен бастап кепіл де, кепілдік те (ҚР АК 336-бап) тоқтатылады.' }
-        ],
-        footer: 'Қазақстан Республикасының Азаматтық кодексі негізінде әзірленген оқу-анықтамалық веб-сайт · Nurtas.html'
-      },
-      ru: {
-        lang: 'ru',
-        title: 'Залог и гарантия: в чём разница',
-        brand: 'Залог & Гарантия',
-        code: 'ГК РК',
-        nav: ['Понятия', 'Сравнение', 'Статьи закона', 'Примеры & Тест', 'Вопросы'],
-        kicker: 'Гражданский кодекс РК (Общая часть) · Правовой справочник',
-        heroTitle: 'Залог и гарантия: в чём разница',
-        heroDesc: 'Правовой разбор двух ключевых способов обеспечения исполнения обязательств, сравнительная таблица, практические кейсы и прямые ссылки на точные статьи в базе «Әділет».',
-        btn1: 'Перейти к статьям',
-        btn2: 'Таблица отличий',
-        sec1Title: 'Основные понятия и правовая природа',
-        sec1Sub: 'Глава 18 Гражданского кодекса Республики Казахстан («Обеспечение исполнения обязательств»)',
-        pPill: 'Вещно-имущественный способ · Ст. 299–328 ГК РК',
-        pTitle: 'Залог',
-        pDesc: 'Способ обеспечения исполнения обязательства, в силу которого кредитор имеет право при неисполнении должником обязательства получить удовлетворение из стоимости заложенного имущества преимущественно перед другими кредиторами (ст. 299 ГК РК).',
-        pList: [
-          'Опора обеспечения — конкретное выделенное имущество (квартира, авто, участок) или имущественные права (ст. 301 ГК РК).',
-          'Договор заключается в письменной форме, а залог недвижимости подлежит государственной регистрации (ст. 307 ГК РК).',
-          'При просрочке взыскание обращается на предмет залога.'
-        ],
-        pCodes: ['299', '301', '307'],
-        gPill: 'Способ личной ответственности · Ст. 329–336 ГК РК',
-        gTitle: 'Гарантия',
-        gDesc: 'В силу гарантии гарант обязывается перед кредитором другого лица (должника) отвечать за исполнение обязательства этого лица полностью или частично солидарно с должником (ст. 329 ГК РК).',
-        gList: [
-          'Опора обеспечения — не конкретная вещь, а личное обязательство третьего лица (гаранта).',
-          'Договор гарантии должен быть совершён в письменной форме под страхом недействительности (ст. 331 ГК РК).',
-          'По гарантии наступает солидарная ответственность, а по поручительству (ст. 330 ГК РК) — субсидиарная.'
-        ],
-        gCodes: ['329', '330', '331', '332'],
-        sec2Title: 'Сравнительная таблица',
-        sec2Sub: 'Ключевые отличия двух правовых институтов',
-        th: ['Критерий сравнения', 'Залог', 'Гарантия'],
-        rows: [
-          ['Правовая основа', 'Ст. 299–328 ГК РК', 'Ст. 329–336 ГК РК'],
-          ['Источник обеспечения', 'Конкретное имущество или имущественное право', 'Личное обязательство гаранта и всё его имущество'],
-          ['Характер ответственности', 'В пределах стоимости предмета залога', 'Солидарная ответственность с должником'],
-          ['Требование регистрации', 'Регистрируется в случаях, установленных законом (ст. 307)', 'Госрегистрация не требуется, достаточно письменной формы (ст. 331)'],
-          ['Основной риск', 'Снижение рыночной стоимости или утрата предмета залога', 'Неплатёжеспособность самого гаранта']
-        ],
-        sec3Title: 'Прямые ссылки на статьи ГК РК (ИПС «Әділет»)',
-        sec3Sub: 'При нажатии открывается база «Әділет» и прокручивается непосредственно к заголовку выбранной статьи',
-        openLaw: 'Открыть точную статью в Әділет ↗',
-        sec4Title: 'Практические кейсы и самопроверка',
-        sec4Sub: 'Примеры из практики и короткий тест',
-        scenarios: [
-          { title: 'Пример 1: Ипотечный заём', text: 'Гражданин берёт в банке заём на покупку квартиры и передаёт её в обеспечение банку с госрегистрацией — это Залог (ст. 299, 307 ГК РК).' },
-          { title: 'Пример 2: Гарантия учредителя по кредиту ТОО', text: 'При кредитовании ТОО его участник письменно обязуется отвечать перед банком солидарно с компанией — это Гарантия (ст. 329, 331 ГК РК).' },
-          { title: 'Пример 3: Комбинированное обеспечение', text: 'По крупным займам банк может одновременно оформить залог автомобиля и гарантию третьего лица.' }
-        ],
-        quizHeading: 'Проверка знаний (2 вопроса)',
-        quizSub: 'Выберите правильный вариант:',
-        quizzes: [
-          {
-            q: '1. В каком случае кредитор получает удовлетворение преимущественно из стоимости конкретного имущества?',
-            opts: [
-              { label: 'При залоге (ст. 299 ГК РК)', ok: true, fb: 'Верно! Согласно ст. 299 ГК РК залогодержатель имеет преимущественное право на удовлетворение из стоимости заложенного имущества.' },
-              { label: 'При гарантии (ст. 329 ГК РК)', ok: false, fb: 'Неверно. Гарантия опирается на личную ответственность гаранта, а не на конкретную вещь.' }
-            ]
-          },
-          {
-            q: '2. Как отвечают гарант и должник перед кредитором по договору гарантии (ст. 329 ГК РК)?',
-            opts: [
-              { label: 'Солидарно', ok: true, fb: 'Верно! По ст. 329 ГК РК гарантия порождает солидарную ответственность, тогда как субсидиарная характерна для поручительства (ст. 330 ГК РК).' },
-              { label: 'Только субсидиарно', ok: false, fb: 'Неверно. Субсидиарная ответственность предусмотрена для поручительства по ст. 330 ГК РК.' }
-            ]
-          }
-        ],
-        sec5Title: 'Часто задаваемые вопросы',
-        sec5Sub: 'Краткие ответы на частые вопросы юридической практики',
-        faqs: [
-          { q: 'Чем гарантия отличается от поручительства в ГК РК?', a: 'По ст. 329 ГК РК при гарантии гарант отвечает перед кредитором солидарно с должником. По ст. 330 ГК РК при поручительстве ответственность поручителя является субсидиарной (дополнительной).' },
-          { q: 'Действительна ли устная гарантия?', a: 'Нет. Согласно ст. 331 ГК РК договоры гарантии или поручительства должны быть совершены в письменной форме; несоблюдение влечёт недействительность договора.' },
-          { q: 'Что происходит с залогом и гарантией после полного погашения долга?', a: 'Оба способа носят акцессорный (дополнительный) характер, поэтому с прекращением основного обязательства прекращаются и залог, и гарантия (ст. 336 ГК РК).' }
-        ],
-        footer: 'Учебно-справочный веб-сайт на основе Гражданского кодекса Республики Казахстан · Nurtas.html'
-      },
-      en: {
-        lang: 'en',
-        title: 'Pledge vs Guarantee: What Is the Difference',
-        brand: 'Pledge & Guarantee',
-        code: 'Civil Code RK',
-        nav: ['Concepts', 'Comparison', 'Statutes', 'Cases & Quiz', 'FAQ'],
-        kicker: 'Civil Code of the Republic of Kazakhstan (General Part) · Legal Reference',
-        heroTitle: 'Pledge vs Guarantee: What Is the Difference',
-        heroDesc: 'A structured legal comparison of the two core security instruments under Kazakh civil law, featuring a comparison matrix, practical cases, and direct text-fragment links to exact articles on Adilet.',
-        btn1: 'Browse Statute Articles',
-        btn2: 'Comparison Table',
-        sec1Title: 'Core Concepts and Legal Nature',
-        sec1Sub: 'Chapter 18 of the Civil Code of Kazakhstan (“Securing Performance of Obligations”)',
-        pPill: 'Asset-Backed Security · Arts. 299–328 CC RK',
-        pTitle: 'Pledge (Залог / Кепіл)',
-        pDesc: 'A security device under which the creditor has the right, upon the debtor’s default, to obtain satisfaction from the value of the pledged property on a priority basis ahead of other creditors (Art. 299 Civil Code RK).',
-        pList: [
-          'Backed by specific identified property (apartment, vehicle, land) or property rights (Art. 301 CC RK).',
-          'Must be executed in writing, and a pledge of immovable property requires state registration (Art. 307 CC RK).',
-          'Upon default, enforcement is directed against the pledged asset.'
-        ],
-        pCodes: ['299', '301', '307'],
-        gPill: 'Personal Liability Security · Arts. 329–336 CC RK',
-        gTitle: 'Guarantee (Гарантия / Кепілдік)',
-        gDesc: 'Under a guarantee, the guarantor undertakes before another person’s (debtor’s) creditor to be liable for the performance of that person’s obligation in full or in part jointly and severally with the debtor (Art. 329 Civil Code RK).',
-        gList: [
-          'Backed by the personal undertaking of a third party (the guarantor) rather than a specific asset.',
-          'Must be executed in writing; failure to comply renders it invalid (Art. 331 CC RK).',
-          'Guarantee creates joint and several (solidary) liability, whereas suretyship (Art. 330 CC RK) creates subsidiary liability.'
-        ],
-        gCodes: ['329', '330', '331', '332'],
-        sec2Title: 'Comparative Table',
-        sec2Sub: 'Key legal differences between the two instruments',
-        th: ['Criterion', 'Pledge', 'Guarantee'],
-        rows: [
-          ['Statutory Basis', 'Arts. 299–328 Civil Code RK', 'Arts. 329–336 Civil Code RK'],
-          ['Source of Security', 'Specific property or property rights', 'Personal obligation and general assets of the guarantor'],
-          ['Nature of Liability', 'Limited to the value of the pledged asset', 'Joint and several (solidary) liability with the debtor'],
-          ['Registration', 'Required where prescribed by statute (Art. 307)', 'No state registration; written form is sufficient (Art. 331)'],
-          ['Primary Risk', 'Market depreciation or loss of the pledged property', 'Insolvency of the guarantor']
-        ],
-        sec3Title: 'Direct Links to Civil Code Articles (Adilet Database)',
-        sec3Sub: 'Clicking any card opens Adilet and jumps directly to the exact article heading',
-        openLaw: 'Open exact article on Adilet ↗',
-        sec4Title: 'Practical Scenarios and Self-Check',
-        sec4Sub: 'Real-world legal examples and a quick check',
-        scenarios: [
-          { title: 'Case 1: Mortgage Loan', text: 'A borrower takes a bank loan to buy an apartment and encumbers that apartment with state registration — this is a Pledge (Arts. 299, 307 CC RK).' },
-          { title: 'Case 2: Founder’s Guarantee for Company Loan', text: 'When an LLP obtains a loan, its founder undertakes in writing to be jointly liable with the company — this is a Guarantee (Arts. 329, 331 CC RK).' },
-          { title: 'Case 3: Combined Security', text: 'For larger facilities, a bank may simultaneously take a vehicle pledge and a third-party guarantee.' }
-        ],
-        quizHeading: 'Knowledge Check (2 Questions)',
-        quizSub: 'Select the correct option:',
-        quizzes: [
-          {
-            q: '1. Which instrument grants the creditor priority satisfaction from the value of specific property?',
-            opts: [
-              { label: 'Pledge (Art. 299 CC RK)', ok: true, fb: 'Correct! Under Art. 299 CC RK, the pledgee has a priority right to satisfaction from the value of the pledged property.' },
-              { label: 'Guarantee (Art. 329 CC RK)', ok: false, fb: 'Incorrect. A guarantee rests on personal liability rather than a specific asset.' }
-            ]
-          },
-          {
-            q: '2. How are the guarantor and debtor liable toward the creditor under a guarantee (Art. 329 CC RK)?',
-            opts: [
-              { label: 'Jointly and severally (solidarily)', ok: true, fb: 'Correct! Art. 329 CC RK establishes joint and several liability, while subsidiary liability applies to suretyship (Art. 330 CC RK).' },
-              { label: 'Strictly subsidiarily', ok: false, fb: 'Incorrect. Subsidiary liability applies to suretyship under Art. 330 CC RK.' }
-            ]
-          }
-        ],
-        sec5Title: 'Frequently Asked Questions',
-        sec5Sub: 'Concise answers to common questions in Kazakh legal practice',
-        faqs: [
-          { q: 'What is the difference between a guarantee and suretyship under Kazakh law?', a: 'Under Art. 329 CC RK, a guarantee creates joint and several (solidary) liability with the debtor. Under Art. 330 CC RK, suretyship (поручительство) creates subsidiary liability.' },
-          { q: 'Is an oral guarantee valid?', a: 'No. Under Art. 331 CC RK, guarantee and suretyship agreements must be executed in writing; non-compliance renders the contract invalid.' },
-          { q: 'What happens to a pledge and a guarantee once the main debt is repaid?', a: 'Both are accessory obligations; once the principal obligation is extinguished, both the pledge and the guarantee terminate (Art. 336 CC RK).' }
-        ],
-        footer: 'Educational Legal Reference Website Based on the Civil Code of Kazakhstan · Nurtas.html'
-      }
-    };
-
-    let activeLang = 'kk';
-
-    function buildChips(codes, lang) {
-      return codes.map(code => {
-        const s = statutesData.find(x => x.code === code)[lang];
-        return `<a class="law-btn" href="${s.url}" target="_blank" rel="noopener noreferrer">${s.num} ↗</a>`;
-      }).join('');
-    }
-
-    function answerQuiz(qIdx, oIdx) {
-      const q = siteData[activeLang].quizzes[qIdx];
-      const opt = q.opts[oIdx];
-      const el = document.getElementById(`q-fb-${qIdx}`);
-      el.textContent = opt.fb;
-      el.className = `quiz-fb show ${opt.ok ? 'ok' : 'no'}`;
-    }
-
-    function switchLang(lang) {
-      activeLang = lang;
-      const d = siteData[lang];
-      document.documentElement.lang = d.lang;
-      document.title = d.title;
-
-      document.getElementById('site-brand').textContent = d.brand;
-      document.getElementById('site-code').textContent = d.code;
-      document.getElementById('nav-concepts').textContent = d.nav[0];
-      document.getElementById('nav-comp').textContent = d.nav[1];
-      document.getElementById('nav-laws').textContent = d.nav[2];
-      document.getElementById('nav-cases').textContent = d.nav[3];
-      document.getElementById('nav-faq').textContent = d.nav[4];
-
-      document.getElementById('hero-kicker').textContent = d.kicker;
-      document.getElementById('hero-title').textContent = d.heroTitle;
-      document.getElementById('hero-desc').textContent = d.heroDesc;
-      document.getElementById('hero-btn-1').textContent = d.btn1;
-      document.getElementById('hero-btn-2').textContent = d.btn2;
-
-      document.getElementById('sec1-title').textContent = d.sec1Title;
-      document.getElementById('sec1-sub').textContent = d.sec1Sub;
-
-      document.getElementById('p-pill').textContent = d.pPill;
-      document.getElementById('p-title').textContent = d.pTitle;
-      document.getElementById('p-desc').textContent = d.pDesc;
-      document.getElementById('p-list').innerHTML = d.pList.map(x => `<li>${x}</li>`).join('');
-      document.getElementById('p-links').innerHTML = buildChips(d.pCodes, lang);
-
-      document.getElementById('g-pill').textContent = d.gPill;
-      document.getElementById('g-title').textContent = d.gTitle;
-      document.getElementById('g-desc').textContent = d.gDesc;
-      document.getElementById('g-list').innerHTML = d.gList.map(x => `<li>${x}</li>`).join('');
-      document.getElementById('g-links').innerHTML = buildChips(d.gCodes, lang);
-
-      document.getElementById('sec2-title').textContent = d.sec2Title;
-      document.getElementById('sec2-sub').textContent = d.sec2Sub;
-      document.getElementById('th-1').textContent = d.th[0];
-      document.getElementById('th-2').textContent = d.th[1];
-      document.getElementById('th-3').textContent = d.th[2];
-      document.getElementById('comp-body').innerHTML = d.rows
-        .map(r => `<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td></tr>`)
-        .join('');
-
-      document.getElementById('sec3-title').textContent = d.sec3Title;
-      document.getElementById('sec3-sub').textContent = d.sec3Sub;
-      document.getElementById('law-grid').innerHTML = statutesData.map(item => {
-        const s = item[lang];
-        return `
-          <a class="law-item" href="${s.url}" target="_blank" rel="noopener noreferrer">
-            <div>
-              <div class="law-head">
-                <span class="law-num">${s.num}</span>
-                <span class="law-tag">${s.tag}</span>
-              </div>
-              <div class="law-title">${s.title}</div>
-              <div class="law-desc">${s.desc}</div>
-            </div>
-            <div class="law-go">${d.openLaw}</div>
-          </a>
-        `;
-      }).join('');
-
-      document.getElementById('sec4-title').textContent = d.sec4Title;
-      document.getElementById('sec4-sub').textContent = d.sec4Sub;
-      document.getElementById('scenarios-grid').innerHTML = d.scenarios.map(sc => `
-        <div class="scenario-card">
-          <h4>${sc.title}</h4>
-          <p>${sc.text}</p>
-        </div>
-      `).join('');
-
-      document.getElementById('quiz-heading').textContent = d.quizHeading;
-      document.getElementById('quiz-sub').textContent = d.quizSub;
-      document.getElementById('quiz-container').innerHTML = d.quizzes.map((qz, qi) => `
-        <div class="quiz-item">
-          <div class="quiz-q">${qz.q}</div>
-          <div class="quiz-opts">
-            ${qz.opts.map((o, oi) => `<button class="opt-btn" onclick="answerQuiz(${qi}, ${oi})">${o.label}</button>`).join('')}
-          </div>
-          <div class="quiz-fb" id="q-fb-${qi}"></div>
-        </div>
-      `).join('');
-
-      document.getElementById('sec5-title').textContent = d.sec5Title;
-      document.getElementById('sec5-sub').textContent = d.sec5Sub;
-      document.getElementById('faq-box').innerHTML = d.faqs.map(f => `
-        <details>
-          <summary>${f.q} <span>+</span></summary>
-          <p>${f.a}</p>
-        </details>
-      `).join('');
-
-      document.getElementById('footer-text').textContent = d.footer;
-
-      ['kk', 'ru', 'en'].forEach(c => {
-        document.getElementById(`btn-${c}`).classList.toggle('active', c === lang);
-      });
-    }
-
-    switchLang('kk');
-  </script>
-</body>
-</html>
+          url: '
